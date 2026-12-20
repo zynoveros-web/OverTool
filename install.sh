@@ -29,5 +29,5 @@ for f in overt.sh install.sh update.sh lib/*.sh; do bash -n "$f" || fail "Bash s
 python -m py_compile phone_intel.py || fail "Phone Intelligence Python syntax check failed."
 python -c 'import phonenumbers' >/dev/null 2>&1 || fail "Phone metadata library is not importable."
 printf '\n%b OVERTOOL %s INSTALLED%b\n' "$RED" "$VERSION" "$RESET"
-printf '  Launch: ./overt.sh\n  Help:   ./overt.sh --help\n'
+printf '  Launch: ./overt.sh\n  Update: ./update.sh\n  Replace old version: ./update.sh --replace\n  Help:   ./overt.sh --help\n'
 printf '\n%bUse only on systems and networks you are authorized to inspect.%b\n' "$DIM" "$RESET"
