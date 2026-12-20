@@ -1,5 +1,28 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -u
+OVERTOOL_VERSION="4.0.0"
+case "${1:-}" in
+  --version|-v) printf 'OverTool %s — Redline Edition\\n' "$OVERTOOL_VERSION"; exit 0 ;;
+  --help|-h)
+    cat <<'HELP'
+OverTool 4.0.0 — Redline Edition
+
+Usage:
+  ./overt.sh              Launch the interactive console
+  ./overt.sh --no-anim    Launch without startup animation
+  ./overt.sh --version    Print version information
+  ./overt.sh --help       Show this help
+
+Environment:
+  OVERTOOL_NO_ANIM=1      Disable the animated startup
+
+All diagnostics are built in. No plugin system is used.
+HELP
+    exit 0 ;;
+  --no-anim) export OVERTOOL_NO_ANIM=1 ;;
+  "") ;;
+  *) printf 'Unknown option: %s\\nUse ./overt.sh --help for usage.\\n' "$1" >&2; exit 2 ;;
+esac
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$ROOT_DIR/lib/common.sh"
 . "$ROOT_DIR/lib/system.sh"
@@ -16,7 +39,7 @@ boot(){
  | |_| |\ V /  __/ |    | | (_) | (_) | |
   \___/  \_/ \___|_|    |_|\___/ \___/|_|
 ART
-  printf '%b\n\n' "${OT_RESET}${OT_DIM}  ULTIMATE RED EDITION // TERMUX SECURITY CONSOLE${OT_RESET}"
+  printf '%b\n\n' "${OT_RESET}${OT_DIM}  REDLINE EDITION // TERMUX SECURITY CONSOLE${OT_RESET}"
   ot_progress "BOOTING CORE"; ot_progress "LOADING DIAGNOSTIC MODULES"; ot_progress "CHECKING TERMUX ENVIRONMENT"
   sleep 0.15
 }
