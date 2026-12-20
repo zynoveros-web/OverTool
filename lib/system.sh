@@ -16,7 +16,22 @@ ot_dashboard(){
   ot_pause
 }
 ot_device_intel(){
-  ot_header; ot_title "DEVICE INTELLIGENCE"
+  while true; do
+    ot_header; ot_title "DEVICE INTELLIGENCE"
+    echo "1) This device details"
+    echo "2) Discover nearby Bluetooth devices"
+    echo "0) Back"
+    printf '\\ndevice » '; IFS= read -r choice || return
+    case "$choice" in
+      1) ot_device_details;;
+      2) ot_bluetooth_scan;;
+      0) return;;
+      *) echo "Invalid option"; sleep 1;;
+    esac
+  done
+}
+ot_device_details(){
+  ot_header; ot_title "DEVICE DETAILS"
   printf 'Brand: %s\nModel: %s\nProduct: %s\nDevice: %s\nBoard: %s\n' "$(getprop ro.product.brand)" "$(getprop ro.product.model)" "$(getprop ro.product.name)" "$(getprop ro.product.device)" "$(getprop ro.product.board)"
   printf '\nAndroid: %s\nBuild: %s\nSecurity patch: %s\nBootloader: %s\n' "$(getprop ro.build.version.release)" "$(getprop ro.build.display.id)" "$(getprop ro.build.version.security_patch)" "$(getprop ro.bootloader)"
   printf '\nKernel: %s\nArchitecture: %s\nShell: %s\nTermux prefix: %s\n' "$(uname -r)" "$(uname -m)" "$SHELL" "${PREFIX:-unknown}"
@@ -69,5 +84,25 @@ ot_json_report(){
     rm -f "$path"
     echo "Could not create a valid JSON report."
   fi
+  ot_pause
+}
+
+ot_bluetooth_scan(){
+  ot_header; ot_title "BLUETOOTH DISCOVERY"
+  echo "Scans for nearby discoverable Bluetooth devices using Android's Termux:API."
+  echo "This does not pair, connect to, authenticate to, or guess passwords for devices."
+  echo
+  if ! command -v termux-bluetooth-scan >/dev/null 2>&1; then
+    echo "Bluetooth scan command is not installed."
+    echo "Run: pkg install termux-api"
+    echo "Also install the Termux:API Android app from the same trusted source as Termux."
+    ot_pause; return
+  fi
+  echo "Make sure Bluetooth is enabled and Android permissions are granted."
+  echo "Only devices currently discoverable by Android may appear."
+  echo
+  termux-bluetooth-scan 2>&1 || echo "Scan unavailable. Check Bluetooth state and Android Nearby devices permissions."
+  echo
+  echo "Note: names and addresses may be missing; a scan cannot reveal a device's passwords."
   ot_pause
 }
