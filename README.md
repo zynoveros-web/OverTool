@@ -1,46 +1,58 @@
 # OverTool
 
-A Bash-based networking and device diagnostics toolkit for Termux.
-
-Designed for devices and systems you own or have explicit permission to test.
+**OverTool** is a Bash-based, menu-driven networking and device diagnostics toolkit designed for Termux on Android.
 
 ## Features
-- Device and Termux information
-- Public/local IP and network information
-- DNS lookup, ping, traceroute and WHOIS
-- HTTP response headers and TLS certificate summary
-- Limited TCP port checks for one authorized host
 
-## Install
+- Android device, OS, kernel, and Termux information
+- Network interface information and public IP lookup
+- DNS lookup
+- Ping diagnostics
+- Traceroute
+- WHOIS lookup
+- HTTP response headers
+- TLS certificate summary
+- Basic TCP connection checks
+
+## Installation
+
+Open Termux and run:
+
 ```bash
-pkg update && pkg upgrade
-pkg install git
+pkg update -y
+pkg install -y git
 git clone https://github.com/zynoveros-web/OverTool.git
 cd OverTool
-bash install.sh
+chmod +x install.sh overt.sh
+./install.sh
 ```
 
-Run with `bash overt.sh`.
+Start the toolkit:
 
-## Safety
-Only test systems you own or are authorized to assess. OverTool is not an exploitation or vulnerability-scanning tool.
-
-## Disclaimer
-OverTool is provided for educational and authorized security testing purposes only. The developer and contributors are not responsible or liable for misuse, damage, data loss, legal consequences, or other issues resulting from use of this software. You are solely responsible for your actions and must obtain permission before testing systems, networks, or devices you do not own. **Use OverTool at your own risk.**
-
-See [DISCLAIMER.md](DISCLAIMER.md) for the full disclaimer.
-
-## Project layout
-```text
-OverTool/
-├── overt.sh
-├── install.sh
-├── README.md
-├── DISCLAIMER.md
-├── LICENSE
-├── .gitignore
-└── lib/common.sh
+```bash
+./overt.sh
 ```
+
+## Requirements
+
+- Android with Termux
+- Internet access for online lookups
+- Some checks require the packages installed by `install.sh`
+
+## Disclaimer — Use at Your Own Risk
+
+OverTool is provided for educational and authorized security testing and network diagnostics only.
+
+The developer and contributors are not responsible or liable for misuse, damage, data loss, legal consequences, or other issues resulting from the use of this software.
+
+You are solely responsible for how you use OverTool. Obtain permission before testing systems, networks, or devices that you do not own or administer.
+
+**Use OverTool at your own risk. By using this software, you accept full responsibility for your actions.**
+
+## Scope
+
+OverTool currently provides diagnostic checks only. It does not include exploitation, credential theft, stealth, or destructive functionality. Results may be incomplete or inaccurate depending on the device, network, and installed packages.
 
 ## License
-MIT. See `LICENSE`.
+
+MIT. See [LICENSE](LICENSE).
