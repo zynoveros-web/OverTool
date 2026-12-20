@@ -43,3 +43,31 @@ ot_wifi(){
   fi
   ot_pause
 }
+
+ot_json_report(){
+  ot_header; ot_title "STRUCTURED JSON EXPORT"
+  ot_need jq || { ot_pause; return; }
+  local stamp path
+  stamp="$(date '+%Y%m%d_%H%M%S')"
+  path="$OT_REPORT_DIR/${stamp}_system_snapshot.json"
+  jq -n \
+    --arg generated "$(date -Iseconds 2>/dev/null || date)" \
+    --arg device "$(getprop ro.product.model 2>/dev/null || echo unknown)" \
+    --arg manufacturer "$(getprop ro.product.manufacturer 2>/dev/null || echo unknown)" \
+    --arg android "$(getprop ro.build.version.release 2>/dev/null || echo unknown)" \
+    --arg sdk "$(getprop ro.build.version.sdk 2>/dev/null || echo unknown)" \
+    --arg kernel "$(uname -r)" \
+    --arg architecture "$(uname -m)" \
+    --arg hostname "$(hostname 2>/dev/null || echo unknown)" \
+    --arg network "$(ip -brief address 2>/dev/null || echo unavailable)" \
+    --arg routes "$(ip route 2>/dev/null || echo unavailable)" \
+    '{schema_version:"1.0",generated_at:$generated,device:{model:$device,manufacturer:$manufacturer,android:$android,api_level:$sdk,kernel:$kernel,architecture:$architecture,hostname:$hostname},network:{interfaces:$network,routes:$routes}}' > "$path"
+  if [[ -s "$path" ]] && jq empty "$path" >/dev/null 2>&1; then
+    echo "JSON report created: $path"
+    jq . "$path"
+  else
+    rm -f "$path"
+    echo "Could not create a valid JSON report."
+  fi
+  ot_pause
+}
