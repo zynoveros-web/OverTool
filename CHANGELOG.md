@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] — Full Replacement Updater
+- Added `update.sh` to fetch GitHub and replace the old tracked project version.
+- Added an interactive confirmation mode and explicit `--replace` command.
+- Preserves `reports/` while removing obsolete untracked project files; reruns the installer after replacement.
+- Updated the startup GitHub notice with direct updater commands.
+
+
 ## [6.0.0] — Malware Defense
 - Added an optional ClamAV-based recursive malware scanner under Security Diagnostics.
 - Added a best-effort signature update before scanning when freshclam is available.
