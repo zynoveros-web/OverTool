@@ -2,7 +2,7 @@
 
 <img src="assets/overtool-banner.svg" alt="OverTool — Redline Edition" width="100%">
 
-# OVERTOOL 4.0 · REDLINE
+# OVERTOOL 4.1 · REDLINE
 
 ### TERMUX NETWORK & SECURITY DIAGNOSTICS CONSOLE
 
@@ -48,7 +48,7 @@
 | 11 · Device intelligence | Android build properties, storage and process snapshot |
 | 12 · Wi-Fi analyzer | Current connection and nearby scan through optional Termux:API |
 | 13 · Report center | Generate and browse local text reports |
-| 14 · Settings | Session animation toggle and report-directory access |
+| 14 · Settings | Session animation toggle and report-directory access |\n| 15 · JSON report export | Validated JSON snapshot of device and network metadata |
 
 ## 02 — DEPLOY
 
@@ -93,7 +93,7 @@ OVERTOOL_NO_ANIM=1 ./overt.sh
 ./overt.sh --version
 ```
 
-## 04 — OPTIONAL WI-FI SUPPORT
+## 04 — HOSTNAME INPUT\n\nEnter a hostname such as `example.com` or an IP address such as `1.1.1.1`. Do not include `https://`, a URL path or query string. OverTool validates host labels and IPv4 octets before running a diagnostic.\n\n## 05 — OPTIONAL WI-FI SUPPORT
 
 Wi-Fi information uses the official Termux:API integration and is optional.
 
@@ -109,7 +109,7 @@ Wi-Fi information uses the official Termux:API integration and is optional.
 
 Android version, device vendor restrictions and permission settings can limit scan results. OverTool should report when the API is unavailable rather than inventing results.
 
-## 05 — REPOSITORY MAP
+## 06 — REPOSITORY MAP
 
 ```text
 OverTool/
@@ -138,7 +138,7 @@ OverTool/
 └── overt.sh
 ```
 
-## 06 — VALIDATION & QUALITY
+## 07 — VALIDATION & QUALITY
 
 Every push and pull request runs the repository's shell-validation workflow. It checks Bash syntax for tracked shell scripts using `bash -n`.
 
@@ -146,7 +146,7 @@ This is a syntax check, not a full device integration test. Real command behavio
 
 [View workflow runs →](https://github.com/zynoveros-web/OverTool/actions/workflows/shell-validation.yml)
 
-## 07 — RESPONSIBLE USE
+## 08 — RESPONSIBLE USE
 
 OverTool is a diagnostics utility, not an exploitation framework. It does not provide credential theft, persistence, stealth, destructive actions or unauthorized access features.
 
@@ -154,21 +154,21 @@ Only inspect devices, domains and networks you own or have explicit permission t
 
 Read the full [Disclaimer](DISCLAIMER.md) and [Security Policy](SECURITY.md).
 
-## 08 — ROADMAP
+## 09 — ROADMAP
 
-- [x] Modular Bash core and 14 built-in diagnostic modules
+- [x] Modular Bash core and 15 built-in diagnostic modules
 - [x] Red terminal interface and optional Wi-Fi integration
 - [x] Local text report generation
 - [x] Automated Bash syntax workflow
 - [x] Repository contribution and issue templates
-- [ ] Structured JSON report export
+- [x] Structured JSON report export
 - [ ] More robust input and network error handling
 - [ ] Automated shell linting and test fixtures
 - [ ] Tagged releases with installation notes
 
 Roadmap items are plans, not promises or claims of completed functionality.
 
-## 09 — CONTRIBUTING
+## 10 — CONTRIBUTING
 
 Bug reports, documentation fixes and practical feature proposals are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Keep additions Bash-native, documented, permission-based and compatible with Termux.
 
