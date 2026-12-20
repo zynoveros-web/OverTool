@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.0] — Malware Defense
+- Added an optional ClamAV-based recursive malware scanner under Security Diagnostics.
+- Added a best-effort signature update before scanning when freshclam is available.
+- Scan results are saved locally; no automatic file deletion or quarantine.
+- Documented Android storage permissions and malware-scanning limitations.
+
+
 ## [5.1.0] — Bluetooth Discovery
 - Added nearby Bluetooth discovery under Device Intelligence using Termux:API.
 - Added Termux:API command package to the fresh-install dependency list.
