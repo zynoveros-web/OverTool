@@ -24,7 +24,7 @@
 
 **OverTool** is a modular, all-in-one Bash console built for **Termux on Android**. It brings everyday device, network, DNS, web and TLS diagnostics into one keyboard-driven interface with a distinctive black-and-red terminal experience.
 
-> A cinematic interface backed by real command-line diagnostics. No fake scan results, no pretend progress, and no plugin framework.
+> A cinematic interface backed by real command-line diagnostics. No fabricated diagnostic findings and no plugin framework.
 
 - **Built-in only:** modules ship with the repository; no plugin system or external module marketplace.
 - **Transparent:** uses familiar Termux utilities and displays their output.
