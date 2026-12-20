@@ -1,11 +1,11 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -u
-OVERTOOL_VERSION="4.1.0"
+OVERTOOL_VERSION="4.2.0"
 case "${1:-}" in
   --version|-v) printf 'OverTool %s — Redline Edition\n' "$OVERTOOL_VERSION"; exit 0 ;;
   --help|-h)
     cat <<'HELP'
-OverTool 4.1.0 — Redline Edition
+OverTool 4.2.0 — Redline Edition
 
 Usage:
   ./overt.sh              Launch the interactive console
@@ -43,6 +43,20 @@ ART
   ot_progress "BOOTING CORE"; ot_progress "LOADING DIAGNOSTIC MODULES"; ot_progress "CHECKING TERMUX ENVIRONMENT"
   sleep 0.15
 }
+ot_check_updates(){
+  command -v git >/dev/null 2>&1 || return 0
+  git -C "$ROOT_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 0
+  local local_commit remote_commit
+  local_commit="$(git -C "$ROOT_DIR" rev-parse HEAD 2>/dev/null)" || return 0
+  remote_commit="$(git -C "$ROOT_DIR" ls-remote origin HEAD 2>/dev/null | cut -f1 | head -n1)"
+  [[ -n "$remote_commit" ]] || return 0
+  if [[ "$local_commit" != "$remote_commit" ]]; then
+    printf '\n%b  UPDATE AVAILABLE %b  A newer OverTool build is on GitHub.\n' "$OT_BRIGHT_RED" "$OT_RESET"
+    printf '  Update with: cd ~/OverTool && git pull --ff-only && ./install.sh\n\n'
+  else
+    printf '%b  OverTool is up to date. %b\n' "$OT_DIM" "$OT_RESET"
+  fi
+}
 ot_reports(){
   ot_header; ot_title "REPORT CENTER"
   mkdir -p "$OT_REPORT_DIR"
@@ -77,6 +91,7 @@ ot_settings(){
   esac
 }
 boot
+ot_check_updates
 while true; do
   ot_header
   printf '%b\n' "${OT_WHITE}  ULTIMATE OPERATIONS MENU${OT_RESET} ${OT_DIM}// select a module${OT_RESET}"
