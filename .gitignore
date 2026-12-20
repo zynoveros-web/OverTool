@@ -1,3 +1,5 @@
+# Local reports and temporary output
+reports/*.txt
 *.log
 *.tmp
 .DS_Store
