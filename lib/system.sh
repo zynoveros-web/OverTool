@@ -1,0 +1,45 @@
+#!/data/data/com.termux/files/usr/bin/bash
+ot_dashboard(){
+  ot_header; ot_title "LIVE SYSTEM DASHBOARD"
+  printf '%b\n' "${OT_BRIGHT_RED}SYSTEM${OT_RESET}"
+  printf '  Device       : %s\n' "$(getprop ro.product.model 2>/dev/null || echo unknown)"
+  printf '  Manufacturer : %s\n' "$(getprop ro.product.manufacturer 2>/dev/null || echo unknown)"
+  printf '  Android      : %s (API %s)\n' "$(getprop ro.build.version.release 2>/dev/null || echo unknown)" "$(getprop ro.build.version.sdk 2>/dev/null || echo unknown)"
+  printf '  Kernel       : %s\n' "$(uname -r)"
+  printf '  Architecture : %s\n' "$(uname -m)"
+  printf '  Uptime       : %s\n' "$(uptime -p 2>/dev/null || uptime 2>/dev/null || echo unavailable)"
+  printf '\n%b\n' "${OT_BRIGHT_RED}RESOURCE SNAPSHOT${OT_RESET}"
+  if command -v free >/dev/null 2>&1; then free -h; else awk '/MemTotal|MemAvailable/ {print}' /proc/meminfo 2>/dev/null; fi
+  df -h "$HOME" 2>/dev/null | head -n 2
+  printf '\n%b\n' "${OT_BRIGHT_RED}BATTERY${OT_RESET}"
+  if command -v termux-battery-status >/dev/null 2>&1; then termux-battery-status 2>/dev/null || echo "Battery API unavailable"; else dumpsys battery 2>/dev/null | grep -E 'level:|status:|temperature:' | head -n 3 || echo "Battery details unavailable"; fi
+  ot_pause
+}
+ot_device_intel(){
+  ot_header; ot_title "DEVICE INTELLIGENCE"
+  printf 'Brand: %s\nModel: %s\nProduct: %s\nDevice: %s\nBoard: %s\n' "$(getprop ro.product.brand)" "$(getprop ro.product.model)" "$(getprop ro.product.name)" "$(getprop ro.product.device)" "$(getprop ro.product.board)"
+  printf '\nAndroid: %s\nBuild: %s\nSecurity patch: %s\nBootloader: %s\n' "$(getprop ro.build.version.release)" "$(getprop ro.build.display.id)" "$(getprop ro.build.version.security_patch)" "$(getprop ro.bootloader)"
+  printf '\nKernel: %s\nArchitecture: %s\nShell: %s\nTermux prefix: %s\n' "$(uname -r)" "$(uname -m)" "$SHELL" "${PREFIX:-unknown}"
+  printf '\nStorage:\n'; df -h 2>/dev/null | head -n 8
+  printf '\nProcesses (top CPU snapshot):\n'; ps -A -o PID,USER,CPU,NAME 2>/dev/null | head -n 12 || ps | head -n 12
+  ot_pause
+}
+ot_wifi(){
+  ot_header; ot_title "WI-FI ANALYZER"
+  if command -v termux-wifi-connectioninfo >/dev/null 2>&1; then
+    echo "Current Wi-Fi connection:"
+    termux-wifi-connectioninfo 2>&1
+    echo
+    echo "Nearby scan (requires Termux:API app + Android location permission):"
+    if command -v termux-wifi-scaninfo >/dev/null 2>&1; then termux-wifi-scaninfo 2>&1; else echo "Wi-Fi scan command unavailable."; fi
+  else
+    echo "Termux:API is not installed or not connected."
+    echo "Install the Termux:API app from the same trusted source as Termux, then run:"
+    echo "  pkg install termux-api"
+    echo "Grant the required Android permissions before scanning."
+    echo
+    echo "Fallback interface details:"
+    ip -brief link 2>/dev/null || true
+  fi
+  ot_pause
+}
