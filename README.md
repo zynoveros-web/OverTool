@@ -2,97 +2,127 @@
 
 <img src="assets/overtool-banner.svg" alt="OverTool Redline" width="100%">
 
-# OVERTOOL 6.0 — REDLINE CONTROL
+# OVERTOOL 6.1 — REDLINE CONTROL
 
-### FIVE-TOOL TERMUX DIAGNOSTICS CONSOLE
+### THE TERMUX DIAGNOSTICS COMMAND DECK
 
-[![Platform](https://img.shields.io/badge/PLATFORM-TERMUX%20%2F%20ANDROID-171717?style=for-the-badge&logo=android)](https://termux.dev/)
-[![Language](https://img.shields.io/badge/BUILT_WITH-BASH%20%2B%20PYTHON-171717?style=for-the-badge)](https://www.gnu.org/software/bash/)
-[![Edition](https://img.shields.io/badge/EDITION-REDLINE-B91C1C?style=for-the-badge)](https://github.com/zynoveros-web/OverTool)
+[![Platform](https://img.shields.io/badge/PLATFORM-TERMUX%20%2F%20ANDROID-111111?style=for-the-badge&logo=android)](https://termux.dev/)
+[![Shell](https://img.shields.io/badge/CORE-BASH-111111?style=for-the-badge&logo=gnubash)](https://www.gnu.org/software/bash/)
+[![Python](https://img.shields.io/badge/ENGINE-PYTHON-111111?style=for-the-badge&logo=python)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/VERSION-6.1.0-DC2626?style=for-the-badge)](https://github.com/zynoveros-web/OverTool/releases)
+[![License](https://img.shields.io/badge/USE-AUTHORIZED%20ONLY-7F1D1D?style=for-the-badge)](DISCLAIMER.md)
 
-**FIVE CORE TOOLS. ONE TERMINAL. NO PLUGIN SYSTEM.**\n\nVersion 6.0 adds an optional ClamAV-based malware scan to the Security Diagnostics suite, alongside Bluetooth discovery. Malware scanning is limited to files Termux can access.
+**INSPECT · DIAGNOSE · UNDERSTAND**
 
-[INSTALL](#installation) · [TOOLS](#five-core-tools) · [UPDATING](#updating) · [RESPONSIBLE-USE](#responsible-use)
+[ INSTALL ](#-quick-install)　[ FEATURES ](#-the-five-core-tools)　[ UPDATES ](#-update--replace)　[ CHANGELOG ](CHANGELOG.md)　[ REPORT ISSUE ](https://github.com/zynoveros-web/OverTool/issues)
+
 </div>
 
-## Overview
-OverTool is a black-and-red Termux diagnostics console. Version 5.1 is organized around exactly five main tools, with focused sub-tools inside network, web and security sections.
+---
 
-- Bash-first terminal interface with a Python helper for phone-number metadata.
-- Animated installer with dependency and syntax checks.
-- Startup GitHub update notice with a dedicated full-replacement updater.
-- Local reports; no plugin manager or module marketplace.
-- No silent background scans or automatic updates.
+## ◈ The experience
 
-## Five core tools
+OverTool is a black-and-red terminal diagnostics suite for Termux on Android. Its Redline interface combines animated startup feedback, a refreshed command deck, device status, GitHub update notices and five focused diagnostic tools.
 
-| # | Tool | Features |
-|---|---|---|
-| 01 | **Phone Intelligence** | International number parsing, calling code, region description, carrier metadata when available, number type, validity and time zones |
-| 02 | **Device Intelligence** | This Android device details, storage, processes, memory, battery and nearby discoverable Bluetooth devices |
-| 03 | **Network Intelligence** | Public/local IP, interfaces, routes, DNS, ping, traceroute, TCP connectivity and WHOIS |
-| 04 | **Web Intelligence** | Website headers, redirects, server hints, HTTP security headers and TLS certificate details |
-| 05 | **Security Diagnostics** | Authorized TCP checks, WHOIS, route tracing, HTTP/TLS review, JSON report and optional ClamAV malware scan |
+> **One command deck. Five core tools. No plugin system.**
 
-### Phone Intelligence — important limits
-Phone Intelligence uses the Python phonenumbers metadata library. A phone number can provide numbering-plan information: country calling code, region description, possible/valid status, number type and sometimes carrier metadata.
+| Capability | Included |
+|---|---|
+| Animated terminal interface | Redline boot sequence, progress animation and refreshed status header |
+| GitHub update awareness | Startup update check with clear update instructions |
+| Full replacement updater | Replace the old project with the current GitHub version |
+| Local reports | Save diagnostic output under `reports/` |
+| Safe-by-design workflow | No silent scans, automatic deletion or background updates |
 
-**A phone number does not reveal the handset model, device name, live GPS position or a person's home address.** The tool labels handset and home-address data as unavailable rather than guessing. Numbering location is not a person's current location or residence. Carrier metadata may be unavailable or stale, especially after number portability.
+## ◈ The five core tools
 
-## Installation
-Run inside Termux:
+| ID | Module | What it does |
+|:--:|---|---|
+| 01 | **Phone Intelligence** | Numbering-plan metadata, region description, number type, validity and time zones |
+| 02 | **Device Intelligence** | Android device details, storage, processes, memory, battery and discoverable Bluetooth devices |
+| 03 | **Network Intelligence** | IP information, interfaces, routes, DNS, ping, traceroute, TCP connectivity and WHOIS |
+| 04 | **Web Intelligence** | Website headers, redirects, server hints, HTTP security headers and TLS certificates |
+| 05 | **Security Diagnostics** | Authorized TCP checks, WHOIS, route tracing, HTTP/TLS review, JSON reports and optional ClamAV scan |
+
+### Phone-number privacy limits
+
+A phone number does not reveal a handset model, device name, live GPS position or home address. Numbering-plan location is not a person's current location or residence. Carrier metadata can be unavailable or outdated.
+
+### Bluetooth discovery
+
+Bluetooth discovery lists nearby devices that are discoverable and visible to Android. Install the Termux:API Android companion app from the same trusted source as Termux and grant the required Android permissions. It does not pair with devices, bypass pairing or guess PINs/passwords.
+
+### Malware scanning
+
+The optional malware scanner uses ClamAV signatures when available. It scans only files Termux can access, may attempt a signature update, and saves scan output locally. It does not automatically delete or quarantine files. A clean scan is not a guarantee that a device is malware-free.
+
+## ◈ Quick install
+
+Run in Termux:
 
 ```bash
 pkg update -y
 pkg install -y git
 git clone https://github.com/zynoveros-web/OverTool.git
 cd OverTool
-chmod +x install.sh overt.sh
+chmod +x install.sh overt.sh update.sh
 ./install.sh
 ./overt.sh
 ```
 
-The installer installs Termux command-line dependencies, Python, the Termux:API command package and the phonenumbers library. It attempts to install ClamAV when available in the configured Termux repositories, prepares reports, and checks Bash and Python syntax. For Bluetooth discovery, also install the **Termux:API Android app** from the same trusted source as Termux and grant Nearby devices/Bluetooth permissions.
+## ◈ Update / replace
 
-## Bluetooth discovery\n\nOpen **Device Intelligence → Discover nearby Bluetooth devices**. Enable Bluetooth and grant Android permissions when prompted. Only discoverable nearby devices may appear, and names/addresses can be unavailable. This feature does not connect to devices, bypass pairing, or guess PINs/passwords.\n\n## Malware Defense
-
-Choose **Security Diagnostics → Malware scan (ClamAV)**. The scanner uses ClamAV signatures when the `clamscan` command is installed and attempts to refresh definitions with `freshclam`. If ClamAV is unavailable, install it with `pkg install clamav` if your configured Termux repository provides the package. Scan only folders you are authorized to inspect. The scan does not delete or quarantine files automatically. Android app-private storage is generally inaccessible without Android-level privileges, and a clean scan is not a guarantee that a device is malware-free. No scanner can promise to detect or remove every threat in seconds.
-
-## Updating
-From the cloned repository directory, run the updater:
+Update an existing installation:
 
 ```bash
+cd ~/OverTool
 ./update.sh
 ```
 
-It fetches GitHub, checks for a newer commit, replaces tracked project files with the latest branch, removes obsolete untracked project files, preserves `reports/`, and reruns the installer. It asks for confirmation before replacing files.
-
-To explicitly skip the confirmation and replace the old version in one command:
+Full replacement from GitHub:
 
 ```bash
+cd ~/OverTool
 ./update.sh --replace
 ```
 
-**Warning:** `--replace` overwrites local edits and deletes untracked files inside the OverTool folder, except `reports/`. Back up anything important first. At startup, OverTool displays these updater commands when GitHub has a newer build. Updates are never applied automatically.
+The updater fetches the latest GitHub branch, replaces tracked project files, removes obsolete untracked project files and reruns the installer. The `reports/` folder is preserved.
 
-## Quick commands
+**Important:** `--replace` overwrites local tracked edits and removes untracked files inside the OverTool directory, except `reports/`. Back up anything important first.
+
+## ◈ Terminal controls
+
 ```bash
-./overt.sh
-./overt.sh --no-anim
-./overt.sh --version
-./overt.sh --help
-./update.sh
-./update.sh --replace
+./overt.sh             # Launch Redline
+./overt.sh --no-anim   # Launch without startup animation
+./overt.sh --version   # Show installed version
+./overt.sh --help      # Show command help
+./update.sh            # Update with confirmation
+./update.sh --replace  # Full replacement
 ```
 
-## Reports and optional integrations
-Reports are saved locally in reports/. Wi-Fi information may be available through the optional Termux:API app and Android permissions. Results depend on device, Android release and permissions.
+## ◈ Project quality
 
-## Responsible use
-OverTool is intended for device information and authorized network diagnostics. Only inspect devices, domains and networks you own or have explicit permission to assess. It does not provide unauthorized device tracking, private subscriber lookups, credential theft, stealth or exploitation functionality.
+- Bash syntax validation for project scripts.
+- Python syntax and dependency checks during installation.
+- Optional dependencies fail gracefully where supported.
+- Reports are stored locally in `reports/`.
+- No plugin manager, hidden background service or automatic file deletion.
 
-Phone-number metadata is not identity verification. Do not use numbering descriptions to infer a person's home, movements or identity.
+## ◈ Responsible use
 
-Read [DISCLAIMER.md](DISCLAIMER.md), [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+OverTool is for device information and authorized diagnostics. Only inspect devices, domains and networks you own or have explicit permission to assess. It is not an exploitation framework and does not provide unauthorized tracking, credential theft, stealth or access bypass features.
 
-[GitHub repository](https://github.com/zynoveros-web/OverTool) · [Issues](https://github.com/zynoveros-web/OverTool/issues) · [Actions](https://github.com/zynoveros-web/OverTool/actions)
+See [DISCLAIMER.md](DISCLAIMER.md), [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+<div align="center">
+
+**OVERTOOL // REDLINE CONTROL**
+
+[GitHub](https://github.com/zynoveros-web/OverTool) · [Issues](https://github.com/zynoveros-web/OverTool/issues) · [Actions](https://github.com/zynoveros-web/OverTool/actions)
+
+<sub>Built for Termux. Use responsibly.</sub>
+
+</div>
