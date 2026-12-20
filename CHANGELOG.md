@@ -1,5 +1,14 @@
 # Changelog
 
+## OverTool 4.0.0 — Redline Edition
+
+- Rebranded the console and project documentation as Redline Edition.
+- Added command-line `--help`, `--version` and `--no-anim` options.
+- Rebuilt the GitHub README with a custom SVG hero banner, feature deck, deployment guide and repository map.
+- Added contributor guidance, a security policy, structured bug and feature issue forms, and a pull request checklist.
+- Kept all diagnostic modules built in; no plugin system or plugin marketplace is included.
+- Clarified validation scope and responsible-use boundaries.
+
 ## OverTool 3.0 — Ultimate Red Edition
 
 - Rebuilt the terminal interface with a red-team-inspired color palette and animated startup.
