@@ -1,12 +1,12 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -Eeuo pipefail
 cd "$(dirname "$0")"
-VERSION="5.1.0"
+VERSION="6.0.0"
 RED='\033[1;91m'; WHITE='\033[1;97m'; DIM='\033[2m'; RESET='\033[0m'
 clear 2>/dev/null || true
 printf '%b\n' "${RED}╔══════════════════════════════════════════════════════════════╗"
 printf '%b\n' "${WHITE}║                  OVERTOOL // REDLINE                         ║"
-printf '%b\n' "${RED}║                       INSTALLER 5.1                           ║"
+printf '%b\n' "${RED}║                       INSTALLER 6.0                           ║"
 printf '%b\n' "╚══════════════════════════════════════════════════════════════╝${RESET}"
 progress(){ local label="$1" i; printf '\n%b  %-34s%b ' "$RED" "$label" "$RESET"; for ((i=0;i<22;i++)); do printf '%b█%b' "$RED" "$RESET"; sleep 0.025; done; printf ' %bDONE%b\n' "$RED" "$RESET"; }
 fail(){ printf '\n%b[!] %s%b\n' "$RED" "$1" "$RESET"; exit 1; }
@@ -16,6 +16,8 @@ progress "Refreshing Termux packages"
 pkg update -y || fail "Package update failed."
 progress "Installing core diagnostic tools"
 pkg install -y bash coreutils curl dnsutils iproute2 net-tools traceroute whois openssl netcat-openbsd procps jq git python termux-api || fail "Dependency installation failed."
+progress "Checking optional malware scanner"
+if pkg install -y clamav; then echo "ClamAV installed."; else echo "[INFO] ClamAV is unavailable in this Termux repository; other tools will still work."; fi
 progress "Installing phone metadata library"
 python -m pip install --user --upgrade phonenumbers || fail "Could not install phonenumbers."
 progress "Preparing OverTool directories"
