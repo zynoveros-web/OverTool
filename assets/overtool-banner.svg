@@ -1,20 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="430" viewBox="0 0 1400 430" role="img" aria-labelledby="title desc">
-<title id="title">OverTool Redline</title><desc id="desc">Black and red technical banner for the OverTool Termux diagnostics console.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="460" viewBox="0 0 1400 460" role="img" aria-labelledby="title desc">
+<title id="title">OverTool 6.1 Redline Control</title>
+<desc id="desc">Animated black and crimson terminal interface banner for OverTool.</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080808"/><stop offset=".58" stop-color="#170707"/><stop offset="1" stop-color="#050505"/></linearGradient>
- <linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff2929"/><stop offset="1" stop-color="#8b0000"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#ef2424" stop-opacity=".28"/><stop offset="1" stop-color="#ef2424" stop-opacity="0"/></radialGradient>
- <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#ff4545" stroke-opacity=".09" stroke-width="1"/></pattern>
- <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050505"/><stop offset=".55" stop-color="#160607"/><stop offset="1" stop-color="#030303"/></linearGradient>
+ <linearGradient id="red"><stop stop-color="#ff5151"/><stop offset=".5" stop-color="#e11d2e"/><stop offset="1" stop-color="#65070d"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f52235" stop-opacity=".32"/><stop offset="1" stop-color="#f52235" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ff4545" stroke-opacity=".085"/></pattern>
+ <filter id="blur"><feGaussianBlur stdDeviation="34"/></filter>
+ <filter id="shine"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
-<rect width="1400" height="430" rx="18" fill="url(#bg)"/><rect width="1400" height="430" rx="18" fill="url(#grid)"/>
-<ellipse cx="1110" cy="190" rx="340" ry="260" fill="url(#glow)" filter="url(#blur)"/>
-<path d="M0 365H1400" stroke="#e11d2e" stroke-opacity=".65"/><path d="M0 0H1400V7H0Z" fill="url(#red)"/>
-<g fill="none" stroke="#ff3333" stroke-opacity=".55"><path d="M1010 70h260l40 40v190l-40 40h-260l-40-40V110z"/><path d="M1050 110h180v180h-180z"/><path d="M960 215h340M1140 70v270"/></g>
-<g fill="#ff3838" font-family="monospace" font-size="14" opacity=".8"><text x="1030" y="95">SYSTEM / DIAGNOSTICS</text><text x="1065" y="315">TERMUX // ANDROID</text><text x="60" y="75">FIELD CONSOLE  /  VERSION 4.0</text></g>
-<text x="58" y="205" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" letter-spacing="-4">OVERTOOL</text>
-<text x="64" y="267" fill="#ff3434" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="800" letter-spacing="8">REDLINE EDITION</text>
-<text x="65" y="320" fill="#b9a6a6" font-family="monospace" font-size="18" letter-spacing="3">INSPECT  /  DIAGNOSE  /  UNDERSTAND</text>
-<g fill="#ff3939"><circle cx="65" cy="390" r="5"/><circle cx="83" cy="390" r="5"/><circle cx="101" cy="390" r="5"/></g>
-<text x="122" y="396" fill="#8e7777" font-family="monospace" font-size="13">AUTHORIZED DIAGNOSTICS ONLY</text>
+<style>
+.pulse{animation:pulse 3.4s ease-in-out infinite}.scan{animation:scan 5s linear infinite}.orbit{animation:orbit 14s linear infinite;transform-origin:1135px 220px}.blink{animation:blink 1.2s steps(2,end) infinite}
+@keyframes pulse{0%,100%{opacity:.42}50%{opacity:1}}@keyframes scan{0%{transform:translateY(-30px);opacity:0}15%{opacity:.55}85%{opacity:.25}100%{transform:translateY(470px);opacity:0}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes blink{50%{opacity:.2}}
+</style>
+<rect width="1400" height="460" rx="20" fill="url(#bg)"/><rect width="1400" height="460" rx="20" fill="url(#grid)"/>
+<ellipse class="pulse" cx="1120" cy="220" rx="370" ry="280" fill="url(#glow)" filter="url(#blur)"/>
+<path d="M0 0H1400V7H0Z" fill="url(#red)"/><path d="M0 410H1400" stroke="#e11d2e" stroke-opacity=".65"/>
+<path class="scan" d="M0 0H1400" stroke="#ff4444" stroke-width="2" stroke-opacity=".55" filter="url(#shine)"/>
+<g class="orbit" fill="none" stroke="#ff4141" stroke-opacity=".42"><path d="M1000 65h270l70 70v170l-70 70h-270l-70-70V135z"/><circle cx="1135" cy="220" r="145" stroke-dasharray="3 13"/><circle cx="1135" cy="220" r="105" stroke-dasharray="44 18"/></g>
+<g fill="none" stroke="#ff4141" stroke-opacity=".7"><path d="M1035 120h200v200h-200z"/><path d="M1010 220h250M1135 95v250"/></g>
+<g fill="#ff5555" font-family="monospace" font-size="14"><text x="1030" y="105">SYSTEM / DIAGNOSTICS</text><text x="1050" y="350">TERMUX // ANDROID</text></g>
+<text x="62" y="78" fill="#ff6262" font-family="monospace" font-size="14" letter-spacing="3">FIELD CONSOLE  /  BUILD 6.1.0</text>
+<text x="56" y="222" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="104" font-weight="900" letter-spacing="-5">OVERTOOL</text>
+<text x="65" y="285" fill="#ff3434" font-family="Arial,Helvetica,sans-serif" font-size="37" font-weight="800" letter-spacing="9">REDLINE CONTROL</text>
+<text x="67" y="340" fill="#b9a6a6" font-family="monospace" font-size="18" letter-spacing="3">INSPECT  /  DIAGNOSE  /  UNDERSTAND</text>
+<g fill="#ff3939"><circle cx="68" cy="430" r="5"/><circle cx="88" cy="430" r="5"/><circle cx="108" cy="430" r="5"/></g>
+<text x="130" y="436" fill="#8e7777" font-family="monospace" font-size="13">AUTHORIZED DIAGNOSTICS ONLY</text>
+<text class="blink" x="1280" y="436" fill="#ff4545" font-family="monospace" font-size="12" text-anchor="end">● SYSTEM READY</text>
 </svg>
