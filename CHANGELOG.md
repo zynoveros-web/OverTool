@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.0] — Redline Visual Overhaul
+- Rebuilt the terminal header with a version label, online indicator and cleaner device status line.
+- Refreshed the main menu heading into a Redline command deck.
+- Added a coordinated GitHub README landing page with feature badges, navigation, quick install and update documentation.
+- Reworked the SVG repository banner with animated glow, scanline accents and a sharper red/black visual identity.
+- Updated installer and application version to 6.1.0.
+
 ## [Unreleased] — Full Replacement Updater
 - Added `update.sh` to fetch GitHub and replace the old tracked project version.
 - Added an interactive confirmation mode and explicit `--replace` command.
@@ -47,3 +54,4 @@
 ## [3.0.0]
 - Added interactive Termux diagnostic console and shared Bash helpers.
 - Added system, network and web diagnostics, report center and installer.
+
