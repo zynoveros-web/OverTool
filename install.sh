@@ -21,11 +21,11 @@ if pkg install -y clamav; then echo "ClamAV installed."; else echo "[INFO] ClamA
 progress "Installing phone metadata library"
 python -m pip install --user --upgrade phonenumbers || fail "Could not install phonenumbers."
 progress "Preparing OverTool directories"
-mkdir -p reports; chmod +x overt.sh install.sh
+mkdir -p reports; chmod +x overt.sh install.sh update.sh
 progress "Verifying required project files"
-for f in overt.sh phone_intel.py lib/common.sh lib/network.sh lib/system.sh lib/web.sh; do [[ -s "$f" ]] || fail "Missing or empty file: $f"; done
+for f in overt.sh update.sh phone_intel.py lib/common.sh lib/network.sh lib/system.sh lib/web.sh lib/malware.sh; do [[ -s "$f" ]] || fail "Missing or empty file: $f"; done
 progress "Running syntax and dependency checks"
-for f in overt.sh install.sh lib/*.sh; do bash -n "$f" || fail "Bash syntax error in $f"; done
+for f in overt.sh install.sh update.sh lib/*.sh; do bash -n "$f" || fail "Bash syntax error in $f"; done
 python -m py_compile phone_intel.py || fail "Phone Intelligence Python syntax check failed."
 python -c 'import phonenumbers' >/dev/null 2>&1 || fail "Phone metadata library is not importable."
 printf '\n%b OVERTOOL %s INSTALLED%b\n' "$RED" "$VERSION" "$RESET"
