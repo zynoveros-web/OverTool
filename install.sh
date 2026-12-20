@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -Eeuo pipefail
 cd "$(dirname "$0")"
-VERSION="5.0.0"
+VERSION="5.1.0"
 RED='\033[1;91m'; WHITE='\033[1;97m'; DIM='\033[2m'; RESET='\033[0m'
 clear 2>/dev/null || true
 printf '%b\n' "${RED}╔══════════════════════════════════════════════════════════════╗"
@@ -15,7 +15,7 @@ command -v pkg >/dev/null 2>&1 || fail "Termux pkg was not found."
 progress "Refreshing Termux packages"
 pkg update -y || fail "Package update failed."
 progress "Installing core diagnostic tools"
-pkg install -y bash coreutils curl dnsutils iproute2 net-tools traceroute whois openssl netcat-openbsd procps jq git python || fail "Dependency installation failed."
+pkg install -y bash coreutils curl dnsutils iproute2 net-tools traceroute whois openssl netcat-openbsd procps jq git python termux-api || fail "Dependency installation failed."
 progress "Installing phone metadata library"
 python -m pip install --user --upgrade phonenumbers || fail "Could not install phonenumbers."
 progress "Preparing OverTool directories"
