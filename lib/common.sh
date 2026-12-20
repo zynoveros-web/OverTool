@@ -2,7 +2,7 @@
 OT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OT_REPORT_DIR="$OT_DIR/reports"
 mkdir -p "$OT_REPORT_DIR" 2>/dev/null || true
-OT_RESET='\033[0m'; OT_RED='\033[1;31m'; OT_BRIGHT_RED='\033[1;91m'; OT_DIM_RED='\033[0;31m'; OT_WHITE='\033[1;97m'; OT_DIM='\033[2m'
+OT_VERSION='6.1.0'; OT_RESET='\033[0m'; OT_RED='\033[1;31m'; OT_BRIGHT_RED='\033[1;91m'; OT_DIM_RED='\033[0;31m'; OT_WHITE='\033[1;97m'; OT_DIM='\033[2m'; OT_MUTED='\033[38;5;245m'; OT_ACCENT='\033[38;5;203m'
 ot_line(){ printf '%b\n' "${OT_DIM_RED}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${OT_RESET}"; }
 ot_title(){ printf '\n%b\n' "${OT_BRIGHT_RED}  ▰  $1${OT_RESET}"; ot_line; }
 ot_pause(){ printf '\n%b' "${OT_DIM}Press Enter to return...${OT_RESET}"; IFS= read -r _ || true; }
@@ -23,10 +23,11 @@ ot_report_path(){ local stamp safe; stamp="$(date '+%Y%m%d_%H%M%S')"; safe="$(ot
 ot_save_text(){ local label="$1" body="$2" path; path="$(ot_report_path "$label")"; { printf 'OVERTOOL 5.0 REPORT\nModule: %s\nGenerated: %s\nDevice: %s\n\n' "$label" "$(date)" "$(getprop ro.product.model 2>/dev/null || echo Android)"; printf '%s\n' "$body"; } > "$path"; printf '\n%bSaved report: %s%b\n' "$OT_BRIGHT_RED" "$path" "$OT_RESET"; }
 ot_header(){
  clear 2>/dev/null || true
- printf '%b\n' "${OT_BRIGHT_RED}╭──────────────────────────────────────────────────────────────╮"
- printf '%b\n' "${OT_WHITE}│  OVERTOOL ${OT_BRIGHT_RED}5.0 // REDLINE CONTROL${OT_WHITE}                        │"
- printf '%b\n' "${OT_BRIGHT_RED}╰──────────────────────────────────────────────────────────────╯${OT_RESET}"
- printf '%b\n' "${OT_DIM} DEVICE $(getprop ro.product.model 2>/dev/null || echo Android) • $(uname -m) • $(date '+%a %d %b %H:%M:%S')${OT_RESET}"
+ printf '%b\\n' "${OT_DIM_RED}╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮"
+ printf '%b\\n' "${OT_WHITE}┃  ◈ OVERTOOL  ${OT_BRIGHT_RED}// REDLINE CONTROL${OT_WHITE}  ${OT_MUTED}v${OT_VERSION}${OT_WHITE}              ┃"
+ printf '%b\\n' "${OT_DIM_RED}╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯${OT_RESET}"
+ printf '%b\\n' "${OT_MUTED}  ◉ ONLINE  ${OT_RESET}${OT_WHITE}$(getprop ro.product.model 2>/dev/null || echo Android)${OT_RESET}  ${OT_DIM_RED}•${OT_RESET} ${OT_MUTED}$(uname -m)  •  $(date '+%a %d %b  %H:%M:%S')${OT_RESET}"
  ot_line
 }
+
 ot_progress(){ local label="$1" i; if [[ "${OVERTOOL_NO_ANIM:-0}" == 1 ]]; then echo "[READY] $label"; return; fi; printf '%b ' "${OT_BRIGHT_RED}$label${OT_RESET}"; for ((i=0;i<16;i++)); do printf '%b' "${OT_BRIGHT_RED}▰${OT_RESET}"; sleep 0.025; done; printf ' %b\n' "${OT_BRIGHT_RED}OK${OT_RESET}"; }
