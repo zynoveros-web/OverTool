@@ -1,119 +1,67 @@
 #!/data/data/com.termux/files/usr/bin/bash
-set -u
-OVERTOOL_VERSION="4.2.0"
-case "${1:-}" in
-  --version|-v) printf 'OverTool %s — Redline Edition\n' "$OVERTOOL_VERSION"; exit 0 ;;
-  --help|-h)
-    cat <<'HELP'
-OverTool 4.2.0 — Redline Edition
-
-Usage:
-  ./overt.sh              Launch the interactive console
-  ./overt.sh --no-anim    Launch without startup animation
-  ./overt.sh --version    Print version information
-  ./overt.sh --help       Show this help
-
-Environment:
-  OVERTOOL_NO_ANIM=1      Disable the animated startup
-
-All diagnostics are built in. No plugin system is used.
-HELP
-    exit 0 ;;
-  --no-anim) export OVERTOOL_NO_ANIM=1 ;;
-  "") ;;
-  *) printf 'Unknown option: %s\nUse ./overt.sh --help for usage.\n' "$1" >&2; exit 2 ;;
-esac
+set -Eeuo pipefail
+OVERTOOL_VERSION="5.0.0"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-. "$ROOT_DIR/lib/common.sh"
-. "$ROOT_DIR/lib/system.sh"
-. "$ROOT_DIR/lib/network.sh"
-. "$ROOT_DIR/lib/web.sh"
-boot(){
-  [[ "${OVERTOOL_NO_ANIM:-0}" == 1 ]] && return
-  clear 2>/dev/null || true
-  printf '%b\n' "${OT_BRIGHT_RED}"
-  cat <<'ART'
+export OVERTOOL_ROOT="$ROOT_DIR"
+case "${1:-}" in
+ --version|-v) echo "OverTool $OVERTOOL_VERSION — Redline Edition"; exit 0;;
+ --help|-h) echo "OverTool $OVERTOOL_VERSION | ./overt.sh [--no-anim|--version|--help]"; exit 0;;
+ --no-anim) export OVERTOOL_NO_ANIM=1;;
+ "") ;;
+ *) echo "Unknown option: $1" >&2; exit 2;;
+esac
+for f in common.sh system.sh network.sh web.sh; do
+ [[ -s "$ROOT_DIR/lib/$f" ]] || { echo "[!] Missing lib/$f. Run ./install.sh"; exit 1; }
+ . "$ROOT_DIR/lib/$f"
+done
+ot_phone_intel(){ ot_header; ot_title "PHONE INTELLIGENCE"; python "$ROOT_DIR/phone_intel.py"; ot_pause; }
+ot_network_menu(){ while true; do ot_header; ot_title "NETWORK INTELLIGENCE"; echo "1) Network overview"; echo "2) DNS lookup"; echo "3) Ping / latency"; echo "4) Route mapping"; echo "5) TCP connectivity"; echo "6) WHOIS lookup"; echo "0) Back"; printf 'network » '; IFS= read -r c || return; case "$c" in 1) ot_network_intel;; 2) ot_dns;; 3) ot_ping;; 4) ot_trace;; 5) ot_tcp;; 6) ot_whois;; 0) return;; *) echo "Invalid option"; sleep 1;; esac; done; }
+ot_web_menu(){ while true; do ot_header; ot_title "WEB INTELLIGENCE"; echo "1) Website inspector"; echo "2) HTTP security headers"; echo "3) TLS certificate"; echo "0) Back"; printf 'web » '; IFS= read -r c || return; case "$c" in 1) ot_web_inspector;; 2) ot_security_headers;; 3) ot_tls;; 0) return;; *) echo "Invalid option"; sleep 1;; esac; done; }
+ot_security_menu(){ while true; do ot_header; ot_title "SECURITY DIAGNOSTICS"; echo "1) Authorized TCP port check"; echo "2) WHOIS lookup"; echo "3) Route trace"; echo "4) HTTP header review"; echo "5) TLS certificate review"; echo "6) JSON system report"; echo "0) Back"; printf 'security » '; IFS= read -r c || return; case "$c" in 1) ot_tcp;; 2) ot_whois;; 3) ot_trace;; 4) ot_security_headers;; 5) ot_tls;; 6) ot_json_report;; 0) return;; *) echo "Invalid option"; sleep 1;; esac; done; }
+ot_update_check(){
+ command -v git >/dev/null 2>&1 || return 0
+ git -C "$ROOT_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 0
+ local branch local_sha remote_sha
+ branch="$(git -C "$ROOT_DIR" branch --show-current 2>/dev/null)"; [[ -n "$branch" ]] || return 0
+ local_sha="$(git -C "$ROOT_DIR" rev-parse HEAD 2>/dev/null)" || return 0
+ remote_sha="$(timeout 8 git -C "$ROOT_DIR" ls-remote origin "refs/heads/$branch" 2>/dev/null | awk 'NR==1{print $1}')"
+ [[ -n "$remote_sha" ]] || { echo "GitHub update check unavailable."; return 0; }
+ if [[ "$local_sha" != "$remote_sha" ]]; then
+  printf '\n%b[ UPDATE AVAILABLE ]%b GitHub has a different build on %s.\n' "$OT_BRIGHT_RED" "$OT_RESET" "$branch"
+  echo "Update safely with: git pull --ff-only && ./install.sh"
+  echo "Updates are never applied automatically."
+ else printf '%b[ UP TO DATE ]%b OverTool matches origin/%s.\n' "$OT_DIM" "$OT_RESET" "$branch"; fi
+}
+ot_boot(){
+ [[ "${OVERTOOL_NO_ANIM:-0}" == 1 ]] && return
+ clear 2>/dev/null || true
+ printf '%b\n' "$OT_BRIGHT_RED"
+ cat <<'ART'
    ___                 _____           _
   / _ \__   _____ _ __|_   _|__   ___ | |
  | | | \ \ / / _ \ '__| | |/ _ \ / _ \| |
- | |_| |\ V /  __/ |    | | (_) | (_) | |
-  \___/  \_/ \___|_|    |_|\___/ \___/|_|
+ | |_| |\ V /  __/ |    | | (_) | (_) | |_
+  \___/  \_/ \___|_|    |_|\___/ \___/|_(_)
 ART
-  printf '%b\n\n' "${OT_RESET}${OT_DIM}  REDLINE EDITION // TERMUX SECURITY CONSOLE${OT_RESET}"
-  ot_progress "BOOTING CORE"; ot_progress "LOADING DIAGNOSTIC MODULES"; ot_progress "CHECKING TERMUX ENVIRONMENT"
-  sleep 0.15
+ printf '%b\n' "$OT_RESET"
+ ot_progress "INITIALIZING REDLINE"; ot_progress "LOADING FIVE CORE TOOLS"; ot_progress "CHECKING ENVIRONMENT"
 }
-ot_check_updates(){
-  command -v git >/dev/null 2>&1 || return 0
-  git -C "$ROOT_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 0
-  local local_commit remote_commit
-  local_commit="$(git -C "$ROOT_DIR" rev-parse HEAD 2>/dev/null)" || return 0
-  remote_commit="$(timeout 8 git -C "$ROOT_DIR" ls-remote origin HEAD 2>/dev/null | cut -f1 | head -n1)"
-  [[ -n "$remote_commit" ]] || return 0
-  if [[ "$local_commit" != "$remote_commit" ]]; then
-    printf '\n%b  UPDATE AVAILABLE %b  A newer OverTool build is on GitHub.\n' "$OT_BRIGHT_RED" "$OT_RESET"
-    printf '  Update with: cd ~/OverTool && git pull --ff-only && ./install.sh\n\n'
-  else
-    printf '%b  OverTool is up to date. %b\n' "$OT_DIM" "$OT_RESET"
-  fi
-}
-ot_reports(){
-  ot_header; ot_title "REPORT CENTER"
-  mkdir -p "$OT_REPORT_DIR"
-  local count
-  count="$(find "$OT_REPORT_DIR" -maxdepth 1 -type f -name '*.txt' 2>/dev/null | wc -l | tr -d ' ')"
-  echo "Saved reports: $count"
-  if ((count>0)); then ls -lt "$OT_REPORT_DIR"/*.txt 2>/dev/null | head -n 15; else echo "No reports saved yet."; fi
-  echo
-  echo "Generate a system snapshot report? [y/N]"
-  IFS= read -r answer || true
-  if [[ "$answer" == y || "$answer" == Y ]]; then
-    local body
-    body="$(printf 'DEVICE\nModel: %s\nAndroid: %s\nKernel: %s\nArchitecture: %s\n\nMEMORY\n' "$(getprop ro.product.model 2>/dev/null)" "$(getprop ro.build.version.release 2>/dev/null)" "$(uname -r)" "$(uname -m)"; free -h 2>/dev/null; printf '\nSTORAGE\n'; df -h "$HOME" 2>/dev/null; printf '\nNETWORK\n'; ip -brief address 2>/dev/null; printf '\nROUTES\n'; ip route 2>/dev/null)"
-    ot_save_text "system_snapshot" "$body"
-  fi
-  ot_pause
-}
-ot_settings(){
-  ot_header; ot_title "CONSOLE SETTINGS"
-  echo "Theme: RED TEAM (fixed in this edition)"
-  echo "Animations: ${OVERTOOL_NO_ANIM:-0}"
-  echo
-  echo "1) Toggle startup animation for this session"
-  echo "2) Open reports directory"
-  echo "0) Back"
-  printf 'setting » '; IFS= read -r choice || true
-  case "$choice" in
-    1) if [[ "${OVERTOOL_NO_ANIM:-0}" == 1 ]]; then export OVERTOOL_NO_ANIM=0; else export OVERTOOL_NO_ANIM=1; fi; echo "Animation setting for this session: $OVERTOOL_NO_ANIM"; sleep 1;;
-    2) mkdir -p "$OT_REPORT_DIR"; echo "Reports: $OT_REPORT_DIR"; command -v termux-open >/dev/null 2>&1 && termux-open "$OT_REPORT_DIR" || true; ot_pause;;
-    0) :;;
-    *) echo "Unknown setting."; sleep 1;;
-  esac
-}
-boot
-OT_UPDATE_CHECKED=0
+ot_boot
+CHECKED=0
 while true; do
-  ot_header
-  if [[ "$OT_UPDATE_CHECKED" == 0 ]]; then ot_check_updates; OT_UPDATE_CHECKED=1; fi
-  printf '%b\n' "${OT_WHITE}  OPERATIONS DECK${OT_RESET}  ${OT_DIM}// choose a diagnostic${OT_RESET}"
-  printf '\n%b  DEVICE & SYSTEM%b\n' "$OT_BRIGHT_RED" "$OT_RESET"
-  printf '  %b 01 %b System dashboard       %b 11 %b Device intelligence\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
-  printf '  %b 12 %b Wi-Fi analyzer\n' "$OT_BRIGHT_RED" "$OT_RESET"
-  printf '\n%b  NETWORK & RECON%b\n' "$OT_BRIGHT_RED" "$OT_RESET"
-  printf '  %b 02 %b Network intelligence   %b 03 %b DNS intelligence\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
-  printf '  %b 04 %b Latency / ping         %b 05 %b Route mapping\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
-  printf '  %b 06 %b TCP connectivity       %b 07 %b WHOIS lookup\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
-  printf '\n%b  WEB & TLS%b\n' "$OT_BRIGHT_RED" "$OT_RESET"
-  printf '  %b 08 %b Web inspector          %b 09 %b HTTP security headers\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
-  printf '  %b 10 %b TLS certificate analysis\n' "$OT_BRIGHT_RED" "$OT_RESET"
-  printf '\n%b  REPORTS & CONTROL%b\n' "$OT_BRIGHT_RED" "$OT_RESET"
-  printf '  %b 13 %b Report center          %b 15 %b JSON report export\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
-  printf '  %b 14 %b Settings\n' "$OT_BRIGHT_RED" "$OT_RESET"
-  ot_line
-  printf '  %b00%b Exit     %bOverTool 4.2.0%b\n\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_DIM" "$OT_RESET"
-  printf '%b' "${OT_BRIGHT_RED}overt@termux${OT_RESET}:${OT_WHITE}~${OT_RESET}\$ "
-  IFS= read -r choice || exit 0
-  case "$choice" in
-    1|01) ot_dashboard;; 2|02) ot_network_intel;; 3|03) ot_dns;; 4|04) ot_ping;; 5|05) ot_trace;; 6|06) ot_tcp;; 7|07) ot_whois;; 8|08) ot_web_inspector;; 9|09) ot_security_headers;; 10) ot_tls;; 11) ot_device_intel;; 12) ot_wifi;; 13) ot_reports;; 14) ot_settings;; 15) ot_json_report;; 0|00) printf '%b\n' "${OT_BRIGHT_RED}Session terminated. Use responsibly.${OT_RESET}"; exit 0;; *) printf '%b\n' "${OT_BRIGHT_RED}[!] Unknown module.${OT_RESET}"; sleep 1;;
-  esac
+ ot_header
+ if [[ "$CHECKED" == 0 ]]; then ot_update_check; CHECKED=1; fi
+ printf '\n%b FIVE CORE TOOLS%b\n\n' "$OT_WHITE" "$OT_RESET"
+ printf '  %b01%b PHONE INTELLIGENCE     Numbering metadata lookup\n' "$OT_BRIGHT_RED" "$OT_RESET"
+ printf '  %b02%b DEVICE INTELLIGENCE    This device and system details\n' "$OT_BRIGHT_RED" "$OT_RESET"
+ printf '  %b03%b NETWORK INTELLIGENCE   DNS, ping, routes and connectivity\n' "$OT_BRIGHT_RED" "$OT_RESET"
+ printf '  %b04%b WEB INTELLIGENCE       HTTP, redirects and TLS inspection\n' "$OT_BRIGHT_RED" "$OT_RESET"
+ printf '  %b05%b SECURITY DIAGNOSTICS   Authorized checks and reports\n' "$OT_BRIGHT_RED" "$OT_RESET"
+ ot_line
+ printf '  %b06%b CHECK GITHUB UPDATES\n  %b00%b EXIT\n\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
+ printf '%b' "${OT_BRIGHT_RED}overt@termux${OT_RESET}:${OT_WHITE}~${OT_RESET}\$ "
+ IFS= read -r choice || exit 0
+ case "$choice" in
+  1|01) ot_phone_intel;; 2|02) ot_header; ot_title "DEVICE INTELLIGENCE"; ot_device_intel;; 3|03) ot_network_menu;; 4|04) ot_web_menu;; 5|05) ot_security_menu;; 6|06) ot_update_check; ot_pause;; 0|00) echo "OverTool session closed. Use responsibly."; exit 0;; *) echo "Invalid selection."; sleep 1;;
+ esac
 done
