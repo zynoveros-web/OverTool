@@ -1,81 +1,64 @@
 <div align="center">
 
-# <code>OVERTOOL 3.0</code>
+<img src="assets/overtool-banner.svg" alt="OverTool — Redline Edition" width="100%">
 
-### RED TEAM EDITION · TERMUX SECURITY & NETWORK OPERATIONS CONSOLE
+# OVERTOOL 4.0 · REDLINE
 
-**OBSERVE // INSPECT // DIAGNOSE**
+### TERMUX NETWORK & SECURITY DIAGNOSTICS CONSOLE
 
-![Platform](https://img.shields.io/badge/PLATFORM-TERMUX%20%2F%20ANDROID-b91c1c?style=for-the-badge&logo=android&logoColor=white)
-![Language](https://img.shields.io/badge/LANGUAGE-BASH-ef4444?style=for-the-badge&logo=gnubash&logoColor=white)
-![Edition](https://img.shields.io/badge/EDITION-ULTIMATE-991b1b?style=for-the-badge)
-![License](https://img.shields.io/badge/LICENSE-MIT-6b7280?style=for-the-badge)
+[![Platform](https://img.shields.io/badge/PLATFORM-TERMUX%20%2F%20ANDROID-171717?style=for-the-badge&logo=android&logoColor=white)](https://termux.dev/)
+[![Language](https://img.shields.io/badge/BUILT_WITH-BASH-171717?style=for-the-badge&logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
+[![Edition](https://img.shields.io/badge/EDITION-REDLINE-B91C1C?style=for-the-badge)](https://github.com/zynoveros-web/OverTool)
+[![License](https://img.shields.io/badge/LICENSE-MIT-333333?style=for-the-badge)](LICENSE)
+[![Shell validation](https://github.com/zynoveros-web/OverTool/actions/workflows/shell-validation.yml/badge.svg)](https://github.com/zynoveros-web/OverTool/actions/workflows/shell-validation.yml)
 
-[ INSTALL ](#-quick-deploy) · [ MODULES ](#-operations-deck) · [ DISCLAIMER ](#-responsible-use)
+**INSPECT / DIAGNOSE / UNDERSTAND**
+
+[INSTALL](#-deploy) · [FEATURES](#-operations-deck) · [USAGE](#-quick-commands) · [SECURITY](SECURITY.md) · [CONTRIBUTE](CONTRIBUTING.md)
 
 </div>
 
 ---
 
-## 00 // ACCESS GRANTED
+## 00 — SYSTEM BRIEF
 
-OverTool is a modular Bash toolkit for Termux. Version 3.0 brings a red-team-inspired terminal interface, animated startup, system telemetry, network diagnostics, web inspection, Wi-Fi integration, and local report generation.
+**OverTool** is a modular, all-in-one Bash console built for **Termux on Android**. It brings everyday device, network, DNS, web and TLS diagnostics into one keyboard-driven interface with a distinctive black-and-red terminal experience.
 
-The interface is cinematic; the tools perform real diagnostic operations. It is not an intrusion or exploitation framework.
+> A cinematic interface backed by real command-line diagnostics. No fake scan results, no pretend progress, and no plugin framework.
 
-## 01 // TERMINAL PREVIEW
+- **Built-in only:** modules ship with the repository; no plugin system or external module marketplace.
+- **Transparent:** uses familiar Termux utilities and displays their output.
+- **Local-first:** reports are saved on the device in the `reports/` directory.
+- **Permission-minded:** intended for systems and networks you own or are explicitly authorized to assess.
 
-```text
-   ___                 _____           _
-  / _ \__   _____ _ __|_   _|__   ___ | |
- | | | \ \ / / _ \ '__| | |/ _ \ / _ \| |
- | |_| |\ V /  __/ |    | | (_) | (_) | |
-  \___/  \_/ \___|_|    |_|\___/ \___/|_|
+## 01 — OPERATIONS DECK
 
-  ULTIMATE RED EDITION // TERMUX SECURITY CONSOLE
-
-  BOOTING CORE              ▰▰▰▰▰▰▰▰▰▰▰▰▰▰ OK
-  LOADING DIAGNOSTIC MODULES ▰▰▰▰▰▰▰▰▰▰▰▰ OK
-
-  ╔══════════════════════════════════════════════════════════════════╗
-  ║  OVERTOOL 3.0  // RED TEAM FIELD CONSOLE                         ║
-  ║  ● SYSTEM READY  |  AUTHORIZED DIAGNOSTICS ONLY                  ║
-  ╚══════════════════════════════════════════════════════════════════╝
-
-  [01] Live system dashboard     [08] Web inspector
-  [02] Network intelligence      [09] HTTP security headers
-  [03] DNS intelligence          [10] TLS certificate analysis
-  [04] Latency / ping            [11] Device intelligence
-  [05] Route mapping             [12] Wi-Fi analyzer
-  [06] TCP connectivity          [13] Report center
-  [07] WHOIS lookup              [14] Settings
-```
-
-## 02 // OPERATIONS DECK
-
-| Module | Real functionality |
+| Module | Capability |
 |---|---|
-| **Live dashboard** | Device identity, Android version, uptime, memory, storage and battery snapshot |
-| **Network intelligence** | Public IP, local interfaces, default routes and neighbor cache |
-| **DNS intelligence** | A, AAAA, MX, NS, TXT, CNAME, SOA and CAA lookups |
-| **Latency / ping** | Bounded ICMP reachability and latency check |
-| **Route mapping** | Traceroute / tracepath |
-| **TCP connectivity** | Check one user-selected TCP port on a host |
-| **WHOIS lookup** | Public registration data |
-| **Web inspector** | HTTP response headers and basic server hints |
-| **HTTP security headers** | Presence review of common browser security headers |
-| **TLS analysis** | Certificate subject, issuer, serial, dates and SHA-256 fingerprint |
-| **Device intelligence** | Android build properties, storage and process snapshot |
-| **Wi-Fi analyzer** | Current connection and nearby scan through optional Termux:API |
-| **Report center** | Generate and list local system snapshot reports |
-| **Settings** | Toggle startup animation and open report directory |
+| 01 · System dashboard | Android/device details, uptime, memory, storage and battery snapshot |
+| 02 · Network intelligence | Public IP, local interfaces, default route and neighbour cache |
+| 03 · DNS intelligence | A, AAAA, MX, NS, TXT, CNAME, SOA and CAA queries |
+| 04 · Latency check | Bounded ICMP reachability and packet timing |
+| 05 · Route mapping | Traceroute / tracepath diagnostics |
+| 06 · TCP connectivity | Check a single selected host and TCP port |
+| 07 · WHOIS | Public domain/IP registration lookup |
+| 08 · Web inspector | HTTP response headers, redirects and server hints |
+| 09 · Header review | Presence review of common browser security headers |
+| 10 · TLS analysis | Certificate subject, issuer, serial, validity and SHA-256 fingerprint |
+| 11 · Device intelligence | Android build properties, storage and process snapshot |
+| 12 · Wi-Fi analyzer | Current connection and nearby scan through optional Termux:API |
+| 13 · Report center | Generate and browse local text reports |
+| 14 · Settings | Session animation toggle and report-directory access |
 
-## 03 // QUICK DEPLOY
+## 02 — DEPLOY
 
-Run in Termux:
+### Fresh installation
+
+Open Termux and run:
 
 ```bash
-pkg update -y && pkg install -y git
+pkg update -y
+pkg install -y git
 git clone https://github.com/zynoveros-web/OverTool.git
 cd OverTool
 chmod +x install.sh overt.sh
@@ -83,77 +66,120 @@ chmod +x install.sh overt.sh
 ./overt.sh
 ```
 
-Update an existing installation:
+### Update an existing installation
 
 ```bash
-cd OverTool
-git pull
-chmod +x install.sh overt.sh
+cd ~/OverTool
+git pull --ff-only
 ./install.sh
 ./overt.sh
 ```
 
-Disable the animated startup:
+The installer installs the command-line dependencies used by the built-in modules. It does not install a plugin manager or third-party module framework.
+
+## 03 — QUICK COMMANDS
 
 ```bash
+# Launch the interactive console
+./overt.sh
+
+# Launch without the animated startup
 OVERTOOL_NO_ANIM=1 ./overt.sh
+
+# Show command-line help
+./overt.sh --help
+
+# Show installed version
+./overt.sh --version
 ```
 
-## 04 // OPTIONAL WI-FI INTEGRATION
+## 04 — OPTIONAL WI-FI SUPPORT
 
-Wi-Fi details and scan features use Termux:API.
+Wi-Fi information uses the official Termux:API integration and is optional.
 
-1. Install the **Termux:API Android app** from the same trusted source used for Termux.
-2. In Termux, run:
+1. Install the Termux:API Android app from the same trusted distribution source as your Termux app.
+2. Install the Termux package:
 
-```bash
-pkg install termux-api
-```
+   ```bash
+   pkg install termux-api
+   ```
 
-3. Grant the required Android permissions (including location / nearby Wi-Fi permissions where requested).
-4. Reopen OverTool and choose **Wi-Fi analyzer**.
+3. Grant Android permissions requested by the API app, including nearby Wi-Fi or location permissions where applicable.
+4. Reopen OverTool and select **12 · Wi-Fi analyzer**.
 
-Availability depends on Android version, device vendor restrictions and permissions. OverTool shows a fallback if the API is unavailable.
+Android version, device vendor restrictions and permission settings can limit scan results. OverTool should report when the API is unavailable rather than inventing results.
 
-## 05 // PROJECT MAP
+## 05 — REPOSITORY MAP
 
 ```text
 OverTool/
-├── overt.sh
-├── install.sh
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.yml
+│   │   └── feature_request.yml
+│   ├── workflows/
+│   │   └── shell-validation.yml
+│   └── PULL_REQUEST_TEMPLATE.md
+├── assets/
+│   └── overtool-banner.svg
 ├── lib/
 │   ├── common.sh
-│   ├── system.sh
 │   ├── network.sh
+│   ├── system.sh
 │   └── web.sh
-├── reports/             # Generated locally; ignored by Git
-├── README.md
+├── reports/                 # generated locally; ignored by Git
+├── CONTRIBUTING.md
 ├── DISCLAIMER.md
-└── LICENSE
+├── LICENSE
+├── README.md
+├── SECURITY.md
+├── CHANGELOG.md
+├── install.sh
+└── overt.sh
 ```
 
-## 06 // SAFETY & SCOPE
+## 06 — VALIDATION & QUALITY
 
-OverTool performs diagnostics such as DNS queries, connectivity checks, certificate inspection and HTTP header review. Only test systems and networks you own or have explicit permission to assess. Port checks and route diagnostics can generate network traffic and may be logged by the destination.
+Every push and pull request runs the repository's shell-validation workflow. It checks Bash syntax for tracked shell scripts using `bash -n`.
 
-No credential theft, exploitation, persistence, stealth, destructive actions or unauthorized access functionality is included.
+This is a syntax check, not a full device integration test. Real command behaviour can vary across Android versions, Termux releases, permissions and device vendors.
 
-## 07 // DISCLAIMER
+[View workflow runs →](https://github.com/zynoveros-web/OverTool/actions/workflows/shell-validation.yml)
 
-OverTool is provided for educational and authorized security testing and network diagnostics only.
+## 07 — RESPONSIBLE USE
 
-The developer and contributors are not responsible or liable for misuse, damage, data loss, legal consequences, or other issues resulting from use of this software. You are solely responsible for your actions. Obtain permission before testing systems, networks, or devices that you do not own or administer.
+OverTool is a diagnostics utility, not an exploitation framework. It does not provide credential theft, persistence, stealth, destructive actions or unauthorized access features.
 
-**Use OverTool at your own risk. By using this software, you accept full responsibility for your actions.**
+Only inspect devices, domains and networks you own or have explicit permission to assess. Connectivity checks, DNS requests and web inspection generate traffic and may be logged by remote systems. A missing HTTP security header is not, by itself, proof of a vulnerability.
 
-See [DISCLAIMER.md](DISCLAIMER.md).
+Read the full [Disclaimer](DISCLAIMER.md) and [Security Policy](SECURITY.md).
+
+## 08 — ROADMAP
+
+- [x] Modular Bash core and 14 built-in diagnostic modules
+- [x] Red terminal interface and optional Wi-Fi integration
+- [x] Local text report generation
+- [x] Automated Bash syntax workflow
+- [x] Repository contribution and issue templates
+- [ ] Structured JSON report export
+- [ ] More robust input and network error handling
+- [ ] Automated shell linting and test fixtures
+- [ ] Tagged releases with installation notes
+
+Roadmap items are plans, not promises or claims of completed functionality.
+
+## 09 — CONTRIBUTING
+
+Bug reports, documentation fixes and practical feature proposals are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Keep additions Bash-native, documented, permission-based and compatible with Termux.
 
 ---
 
 <div align="center">
 
-### END OF TRANSMISSION // OVERTOOL 3.0
+**OVERTOOL // REDLINE**
 
-BUILT FOR TERMUX · POWERED BY BASH · USE RESPONSIBLY
+*BUILT FOR TERMUX · POWERED BY BASH · RUN WITH PERMISSION*
+
+[Repository](https://github.com/zynoveros-web/OverTool) · [Issues](https://github.com/zynoveros-web/OverTool/issues) · [Actions](https://github.com/zynoveros-web/OverTool/actions)
 
 </div>
