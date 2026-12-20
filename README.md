@@ -2,7 +2,7 @@
 
 <img src="assets/overtool-banner.svg" alt="OverTool Redline" width="100%">
 
-# OVERTOOL 5.1 — REDLINE CONTROL
+# OVERTOOL 6.0 — REDLINE CONTROL
 
 ### FIVE-TOOL TERMUX DIAGNOSTICS CONSOLE
 
@@ -10,7 +10,7 @@
 [![Language](https://img.shields.io/badge/BUILT_WITH-BASH%20%2B%20PYTHON-171717?style=for-the-badge)](https://www.gnu.org/software/bash/)
 [![Edition](https://img.shields.io/badge/EDITION-REDLINE-B91C1C?style=for-the-badge)](https://github.com/zynoveros-web/OverTool)
 
-**FIVE CORE TOOLS. ONE TERMINAL. NO PLUGIN SYSTEM.**\n\nVersion 5.1 adds consent-based nearby Bluetooth discovery through Android Termux:API. It does not attempt Bluetooth pairing or password guessing.
+**FIVE CORE TOOLS. ONE TERMINAL. NO PLUGIN SYSTEM.**\n\nVersion 6.0 adds an optional ClamAV-based malware scan to the Security Diagnostics suite, alongside Bluetooth discovery. Malware scanning is limited to files Termux can access.
 
 [INSTALL](#installation) · [TOOLS](#five-core-tools) · [UPDATING](#updating) · [RESPONSIBLE-USE](#responsible-use)
 </div>
@@ -32,7 +32,7 @@ OverTool is a black-and-red Termux diagnostics console. Version 5.1 is organized
 | 02 | **Device Intelligence** | This Android device details, storage, processes, memory, battery and nearby discoverable Bluetooth devices |
 | 03 | **Network Intelligence** | Public/local IP, interfaces, routes, DNS, ping, traceroute, TCP connectivity and WHOIS |
 | 04 | **Web Intelligence** | Website headers, redirects, server hints, HTTP security headers and TLS certificate details |
-| 05 | **Security Diagnostics** | Authorized TCP checks, WHOIS, route tracing, HTTP/TLS review and JSON system report |
+| 05 | **Security Diagnostics** | Authorized TCP checks, WHOIS, route tracing, HTTP/TLS review, JSON report and optional ClamAV malware scan |
 
 ### Phone Intelligence — important limits
 Phone Intelligence uses the Python phonenumbers metadata library. A phone number can provide numbering-plan information: country calling code, region description, possible/valid status, number type and sometimes carrier metadata.
@@ -52,9 +52,13 @@ chmod +x install.sh overt.sh
 ./overt.sh
 ```
 
-The installer installs Termux command-line dependencies, Python, the Termux:API command package and the phonenumbers library, prepares reports, and checks Bash and Python syntax. For Bluetooth discovery, also install the **Termux:API Android app** from the same trusted source as Termux and grant Nearby devices/Bluetooth permissions.
+The installer installs Termux command-line dependencies, Python, the Termux:API command package and the phonenumbers library. It attempts to install ClamAV when available in the configured Termux repositories, prepares reports, and checks Bash and Python syntax. For Bluetooth discovery, also install the **Termux:API Android app** from the same trusted source as Termux and grant Nearby devices/Bluetooth permissions.
 
-## Bluetooth discovery\n\nOpen **Device Intelligence → Discover nearby Bluetooth devices**. Enable Bluetooth and grant Android permissions when prompted. Only discoverable nearby devices may appear, and names/addresses can be unavailable. This feature does not connect to devices, bypass pairing, or guess PINs/passwords.\n\n## Updating
+## Bluetooth discovery\n\nOpen **Device Intelligence → Discover nearby Bluetooth devices**. Enable Bluetooth and grant Android permissions when prompted. Only discoverable nearby devices may appear, and names/addresses can be unavailable. This feature does not connect to devices, bypass pairing, or guess PINs/passwords.\n\n## Malware Defense
+
+Choose **Security Diagnostics → Malware scan (ClamAV)**. The scanner uses ClamAV signatures when the `clamscan` command is installed and attempts to refresh definitions with `freshclam`. If ClamAV is unavailable, install it with `pkg install clamav` if your configured Termux repository provides the package. Scan only folders you are authorized to inspect. The scan does not delete or quarantine files automatically. Android app-private storage is generally inaccessible without Android-level privileges, and a clean scan is not a guarantee that a device is malware-free. No scanner can promise to detect or remove every threat in seconds.
+
+## Updating
 From the cloned repository directory:
 
 ```bash
