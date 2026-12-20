@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -Eeuo pipefail
-OVERTOOL_VERSION="6.0.0"
+OVERTOOL_VERSION="6.1.0"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export OVERTOOL_ROOT="$ROOT_DIR"
 case "${1:-}" in
@@ -45,14 +45,14 @@ ot_boot(){
   \___/  \_/ \___|_|    |_|\___/ \___/|_(_)
 ART
  printf '%b\n' "$OT_RESET"
- ot_progress "INITIALIZING REDLINE"; ot_progress "LOADING FIVE CORE TOOLS"; ot_progress "CHECKING ENVIRONMENT"
+ ot_progress "INITIALIZING REDLINE"; ot_progress "LOADING COMMAND DECK"; ot_progress "CHECKING ENVIRONMENT"
 }
 ot_boot
 CHECKED=0
 while true; do
  ot_header
  if [[ "$CHECKED" == 0 ]]; then ot_update_check; CHECKED=1; fi
- printf '\n%b FIVE CORE TOOLS%b\n\n' "$OT_WHITE" "$OT_RESET"
+ printf '\n%b COMMAND DECK%b\n\n' "$OT_WHITE" "$OT_RESET"
  printf '  %b01%b PHONE INTELLIGENCE     Numbering metadata lookup\n' "$OT_BRIGHT_RED" "$OT_RESET"
  printf '  %b02%b DEVICE INTELLIGENCE    This device and system details\n' "$OT_BRIGHT_RED" "$OT_RESET"
  printf '  %b03%b NETWORK INTELLIGENCE   DNS, ping, routes and connectivity\n' "$OT_BRIGHT_RED" "$OT_RESET"
