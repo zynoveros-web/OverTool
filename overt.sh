@@ -28,8 +28,9 @@ ot_update_check(){
  [[ -n "$remote_sha" ]] || { echo "GitHub update check unavailable."; return 0; }
  if [[ "$local_sha" != "$remote_sha" ]]; then
   printf '\n%b[ UPDATE AVAILABLE ]%b GitHub has a different build on %s.\n' "$OT_BRIGHT_RED" "$OT_RESET" "$branch"
-  echo "Update safely with: git pull --ff-only && ./install.sh"
-  echo "Updates are never applied automatically."
+  echo "Replace the old version with GitHub: ./update.sh"
+  echo "Full non-interactive replacement: ./update.sh --replace"
+  echo "The updater preserves reports/; --replace overwrites local edits and removes untracked project files."
  else printf '%b[ UP TO DATE ]%b OverTool matches origin/%s.\n' "$OT_DIM" "$OT_RESET" "$branch"; fi
 }
 ot_boot(){
