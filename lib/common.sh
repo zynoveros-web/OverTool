@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# OverTool 3.0 shared helpers
+# OverTool 4.0 shared helpers
 OT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OT_REPORT_DIR="$OT_DIR/reports"
 mkdir -p "$OT_REPORT_DIR" 2>/dev/null || true
@@ -28,13 +28,13 @@ ot_report_path(){
 ot_save_text(){
   local label="$1" body="$2" path
   path="$(ot_report_path "$label")"
-  { printf 'OVERTOOL 3.0 REPORT\nModule: %s\nGenerated: %s\nDevice: %s\n\n' "$label" "$(date)" "$(getprop ro.product.model 2>/dev/null || echo Android)"; printf '%s\n' "$body"; } > "$path"
+  { printf 'OVERTOOL 4.0 REPORT\nModule: %s\nGenerated: %s\nDevice: %s\n\n' "$label" "$(date)" "$(getprop ro.product.model 2>/dev/null || echo Android)"; printf '%s\n' "$body"; } > "$path"
   printf '\n%b Saved report: %s%b\n' "$OT_BRIGHT_RED" "$path" "$OT_RESET"
 }
 ot_header(){
   clear 2>/dev/null || true
   printf '%b\n' "${OT_BRIGHT_RED}╔══════════════════════════════════════════════════════════════════╗"
-  printf '%b\n' "${OT_WHITE}║  OVERTOOL 3.0  ${OT_BRIGHT_RED}// RED TEAM FIELD CONSOLE                  ║"
+  printf '%b\n' "${OT_WHITE}║  OVERTOOL 4.0  ${OT_BRIGHT_RED}// RED TEAM FIELD CONSOLE                  ║"
   printf '%b\n' "${OT_BRIGHT_RED}║  ● SYSTEM READY  |  AUTHORIZED DIAGNOSTICS ONLY                  ║"
   printf '%b\n' "╚══════════════════════════════════════════════════════════════════╝${OT_RESET}"
   printf '%b\n' "${OT_DIM}  DEVICE: $(getprop ro.product.model 2>/dev/null || echo Android)  |  ARCH: $(uname -m)  |  $(date '+%H:%M:%S')${OT_RESET}"
