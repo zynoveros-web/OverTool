@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -Eeuo pipefail
-OVERTOOL_VERSION="5.0.0"
+OVERTOOL_VERSION="5.1.0"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export OVERTOOL_ROOT="$ROOT_DIR"
 case "${1:-}" in
