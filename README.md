@@ -2,7 +2,7 @@
 
 <img src="assets/overtool-banner.svg" alt="OverTool Redline" width="100%">
 
-# OVERTOOL 5.0 — REDLINE CONTROL
+# OVERTOOL 5.1 — REDLINE CONTROL
 
 ### FIVE-TOOL TERMUX DIAGNOSTICS CONSOLE
 
@@ -10,13 +10,13 @@
 [![Language](https://img.shields.io/badge/BUILT_WITH-BASH%20%2B%20PYTHON-171717?style=for-the-badge)](https://www.gnu.org/software/bash/)
 [![Edition](https://img.shields.io/badge/EDITION-REDLINE-B91C1C?style=for-the-badge)](https://github.com/zynoveros-web/OverTool)
 
-**FIVE CORE TOOLS. ONE TERMINAL. NO PLUGIN SYSTEM.**
+**FIVE CORE TOOLS. ONE TERMINAL. NO PLUGIN SYSTEM.**\n\nVersion 5.1 adds consent-based nearby Bluetooth discovery through Android Termux:API. It does not attempt Bluetooth pairing or password guessing.
 
 [INSTALL](#installation) · [TOOLS](#five-core-tools) · [UPDATING](#updating) · [RESPONSIBLE-USE](#responsible-use)
 </div>
 
 ## Overview
-OverTool is a black-and-red Termux diagnostics console. Version 5.0 is organized around exactly five main tools, with focused sub-tools inside network, web and security sections.
+OverTool is a black-and-red Termux diagnostics console. Version 5.1 is organized around exactly five main tools, with focused sub-tools inside network, web and security sections.
 
 - Bash-first terminal interface with a Python helper for phone-number metadata.
 - Animated installer with dependency and syntax checks.
@@ -29,7 +29,7 @@ OverTool is a black-and-red Termux diagnostics console. Version 5.0 is organized
 | # | Tool | Features |
 |---|---|---|
 | 01 | **Phone Intelligence** | International number parsing, calling code, region description, carrier metadata when available, number type, validity and time zones |
-| 02 | **Device Intelligence** | Device model, manufacturer, Android/build details, kernel, architecture, storage, processes, memory and battery |
+| 02 | **Device Intelligence** | This Android device details, storage, processes, memory, battery and nearby discoverable Bluetooth devices |
 | 03 | **Network Intelligence** | Public/local IP, interfaces, routes, DNS, ping, traceroute, TCP connectivity and WHOIS |
 | 04 | **Web Intelligence** | Website headers, redirects, server hints, HTTP security headers and TLS certificate details |
 | 05 | **Security Diagnostics** | Authorized TCP checks, WHOIS, route tracing, HTTP/TLS review and JSON system report |
@@ -52,9 +52,9 @@ chmod +x install.sh overt.sh
 ./overt.sh
 ```
 
-The installer installs Termux command-line dependencies, Python and the phonenumbers library, prepares reports, and checks Bash and Python syntax.
+The installer installs Termux command-line dependencies, Python, the Termux:API command package and the phonenumbers library, prepares reports, and checks Bash and Python syntax. For Bluetooth discovery, also install the **Termux:API Android app** from the same trusted source as Termux and grant Nearby devices/Bluetooth permissions.
 
-## Updating
+## Bluetooth discovery\n\nOpen **Device Intelligence → Discover nearby Bluetooth devices**. Enable Bluetooth and grant Android permissions when prompted. Only discoverable nearby devices may appear, and names/addresses can be unavailable. This feature does not connect to devices, bypass pairing, or guess PINs/passwords.\n\n## Updating
 From the cloned repository directory:
 
 ```bash
