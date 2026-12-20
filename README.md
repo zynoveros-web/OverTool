@@ -59,15 +59,21 @@ The installer installs Termux command-line dependencies, Python, the Termux:API 
 Choose **Security Diagnostics → Malware scan (ClamAV)**. The scanner uses ClamAV signatures when the `clamscan` command is installed and attempts to refresh definitions with `freshclam`. If ClamAV is unavailable, install it with `pkg install clamav` if your configured Termux repository provides the package. Scan only folders you are authorized to inspect. The scan does not delete or quarantine files automatically. Android app-private storage is generally inaccessible without Android-level privileges, and a clean scan is not a guarantee that a device is malware-free. No scanner can promise to detect or remove every threat in seconds.
 
 ## Updating
-From the cloned repository directory:
+From the cloned repository directory, run the updater:
 
 ```bash
-git pull --ff-only
-./install.sh
-./overt.sh
+./update.sh
 ```
 
-At startup, OverTool compares the checked-out commit with the matching origin branch and displays an update notice when hashes differ. Updates are never applied automatically. Review or back up local changes before pulling.
+It fetches GitHub, checks for a newer commit, replaces tracked project files with the latest branch, removes obsolete untracked project files, preserves `reports/`, and reruns the installer. It asks for confirmation before replacing files.
+
+To explicitly skip the confirmation and replace the old version in one command:
+
+```bash
+./update.sh --replace
+```
+
+**Warning:** `--replace` overwrites local edits and deletes untracked files inside the OverTool folder, except `reports/`. Back up anything important first. At startup, OverTool displays these updater commands when GitHub has a newer build. Updates are never applied automatically.
 
 ## Quick commands
 ```bash
@@ -75,6 +81,8 @@ At startup, OverTool compares the checked-out commit with the matching origin br
 ./overt.sh --no-anim
 ./overt.sh --version
 ./overt.sh --help
+./update.sh
+./update.sh --replace
 ```
 
 ## Reports and optional integrations
