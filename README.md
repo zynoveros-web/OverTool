@@ -2,7 +2,7 @@
 
 <img src="assets/overtool-banner.svg" alt="OverTool — Redline Edition" width="100%">
 
-# OVERTOOL 4.1 · REDLINE
+# OVERTOOL 4.2 · REDLINE
 
 ### TERMUX NETWORK & SECURITY DIAGNOSTICS CONSOLE
 
@@ -48,7 +48,8 @@
 | 11 · Device intelligence | Android build properties, storage and process snapshot |
 | 12 · Wi-Fi analyzer | Current connection and nearby scan through optional Termux:API |
 | 13 · Report center | Generate and browse local text reports |
-| 14 · Settings | Session animation toggle and report-directory access |\n| 15 · JSON report export | Validated JSON snapshot of device and network metadata |
+| 14 · Settings | Session animation toggle and report-directory access |
+| 15 · JSON report export | Validated JSON snapshot of device and network metadata |
 
 ## 02 — DEPLOY
 
@@ -75,7 +76,9 @@ git pull --ff-only
 ./overt.sh
 ```
 
-The installer installs the command-line dependencies used by the built-in modules. It does not install a plugin manager or third-party module framework.
+OverTool checks the GitHub `origin` branch at startup. If the local checkout is behind, it displays an **UPDATE AVAILABLE** notice with the update command. The check needs an internet connection and a Git clone; it never silently overwrites your files.
+
+The installer shows a staged loading bar, installs required command-line dependencies, checks required project files and runs `bash -n` syntax checks. It does not install a plugin manager or third-party module framework.
 
 ## 03 — QUICK COMMANDS
 
@@ -93,7 +96,11 @@ OVERTOOL_NO_ANIM=1 ./overt.sh
 ./overt.sh --version
 ```
 
-## 04 — HOSTNAME INPUT\n\nEnter a hostname such as `example.com` or an IP address such as `1.1.1.1`. Do not include `https://`, a URL path or query string. OverTool validates host labels and IPv4 octets before running a diagnostic.\n\n## 05 — OPTIONAL WI-FI SUPPORT
+## 04 — HOSTNAME INPUT
+
+Enter a hostname such as `example.com` or an IP address such as `1.1.1.1`. Do not include `https://`, a URL path or query string. OverTool validates host labels and IPv4 octets before running a diagnostic.
+
+## 05 — OPTIONAL WI-FI SUPPORT
 
 Wi-Fi information uses the official Termux:API integration and is optional.
 
