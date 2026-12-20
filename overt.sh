@@ -48,7 +48,7 @@ ot_check_updates(){
   git -C "$ROOT_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 0
   local local_commit remote_commit
   local_commit="$(git -C "$ROOT_DIR" rev-parse HEAD 2>/dev/null)" || return 0
-  remote_commit="$(git -C "$ROOT_DIR" ls-remote origin HEAD 2>/dev/null | cut -f1 | head -n1)"
+  remote_commit="$(timeout 8 git -C "$ROOT_DIR" ls-remote origin HEAD 2>/dev/null | cut -f1 | head -n1)"
   [[ -n "$remote_commit" ]] || return 0
   if [[ "$local_commit" != "$remote_commit" ]]; then
     printf '\n%b  UPDATE AVAILABLE %b  A newer OverTool build is on GitHub.\n' "$OT_BRIGHT_RED" "$OT_RESET"
@@ -91,9 +91,10 @@ ot_settings(){
   esac
 }
 boot
-ot_check_updates
+OT_UPDATE_CHECKED=0
 while true; do
   ot_header
+  if [[ "$OT_UPDATE_CHECKED" == 0 ]]; then ot_check_updates; OT_UPDATE_CHECKED=1; fi
   printf '%b\n' "${OT_WHITE}  OPERATIONS DECK${OT_RESET}  ${OT_DIM}// choose a diagnostic${OT_RESET}"
   printf '\n%b  DEVICE & SYSTEM%b\n' "$OT_BRIGHT_RED" "$OT_RESET"
   printf '  %b 01 %b System dashboard       %b 11 %b Device intelligence\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
