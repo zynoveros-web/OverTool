@@ -1,5 +1,7 @@
-# Local reports and temporary output
-reports/*.txt
+reports/*
+!reports/.gitkeep
 *.log
 *.tmp
+__pycache__/
+*.py[cod]
 .DS_Store
