@@ -1,29 +1,29 @@
 <div align="center">
 
-# <code>OVERTOOL</code>
+# <code>OVERTOOL 3.0</code>
 
-### ◈ A neon-lit network & device diagnostics console for Termux ◈
+### RED TEAM EDITION · TERMUX SECURITY & NETWORK OPERATIONS CONSOLE
 
-**INSPECT · DIAGNOSE · UNDERSTAND**
+**OBSERVE // INSPECT // DIAGNOSE**
 
-[![Platform](https://img.shields.io/badge/platform-Termux%20%2F%20Android-00d9ff?style=for-the-badge&logo=android&logoColor=white)](https://termux.dev/)
-[![Language](https://img.shields.io/badge/language-Bash-39ff88?style=for-the-badge&logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
-[![License](https://img.shields.io/badge/license-MIT-9b7bff?style=for-the-badge)](LICENSE)
-[![Status](https://img.shields.io/badge/status-active-39ff88?style=for-the-badge)](https://github.com/zynoveros-web/OverTool)
+![Platform](https://img.shields.io/badge/PLATFORM-TERMUX%20%2F%20ANDROID-b91c1c?style=for-the-badge&logo=android&logoColor=white)
+![Language](https://img.shields.io/badge/LANGUAGE-BASH-ef4444?style=for-the-badge&logo=gnubash&logoColor=white)
+![Edition](https://img.shields.io/badge/EDITION-ULTIMATE-991b1b?style=for-the-badge)
+![License](https://img.shields.io/badge/LICENSE-MIT-6b7280?style=for-the-badge)
 
-[ INSTALL ](#-quick-install) · [ FEATURES ](#-modules) · [ DISCLAIMER ](#-disclaimer)
+[ INSTALL ](#-quick-deploy) · [ MODULES ](#-operations-deck) · [ DISCLAIMER ](#-responsible-use)
 
 </div>
 
 ---
 
-## 01 // SYSTEM ONLINE
+## 00 // ACCESS GRANTED
 
-OverTool is a menu-driven Bash toolkit built for **Termux on Android**. It wraps useful system and network diagnostics in a slick, neon-styled terminal interface with an animated startup sequence.
+OverTool is a modular Bash toolkit for Termux. Version 3.0 brings a red-team-inspired terminal interface, animated startup, system telemetry, network diagnostics, web inspection, Wi-Fi integration, and local report generation.
 
-> A cyberpunk-inspired security operations console aesthetic — focused on legitimate diagnostics, not breaking into systems.
+The interface is cinematic; the tools perform real diagnostic operations. It is not an intrusion or exploitation framework.
 
-## 02 // CONSOLE PREVIEW
+## 01 // TERMINAL PREVIEW
 
 ```text
    ___                 _____           _
@@ -32,40 +32,47 @@ OverTool is a menu-driven Bash toolkit built for **Termux on Android**. It wraps
  | |_| |\ V /  __/ |    | | (_) | (_) | |
   \___/  \_/ \___|_|    |_|\___/ \___/|_|
 
-  TERMUX NETWORK / DEVICE DIAGNOSTICS CONSOLE
+  ULTIMATE RED EDITION // TERMUX SECURITY CONSOLE
 
-  INITIALIZING CORE  ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰ READY
-  LOADING MODULES    ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰ READY
+  BOOTING CORE              ▰▰▰▰▰▰▰▰▰▰▰▰▰▰ OK
+  LOADING DIAGNOSTIC MODULES ▰▰▰▰▰▰▰▰▰▰▰▰ OK
 
-  ╔══════════════════════════════════════════════════════════════╗
-  ║  OVERTOOL  // FIELD CONSOLE                                  ║
-  ║  ● ONLINE  AUTHORIZED DIAGNOSTICS ONLY                       ║
-  ╚══════════════════════════════════════════════════════════════╝
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  OVERTOOL 3.0  // RED TEAM FIELD CONSOLE                         ║
+  ║  ● SYSTEM READY  |  AUTHORIZED DIAGNOSTICS ONLY                  ║
+  ╚══════════════════════════════════════════════════════════════════╝
 
-  [01] System intelligence       [06] WHOIS lookup
-  [02] Network telemetry         [07] HTTP inspector
-  [03] DNS resolution            [08] TLS certificate inspector
-  [04] ICMP connectivity         [09] TCP connectivity check
-  [05] Route mapping
+  [01] Live system dashboard     [08] Web inspector
+  [02] Network intelligence      [09] HTTP security headers
+  [03] DNS intelligence          [10] TLS certificate analysis
+  [04] Latency / ping            [11] Device intelligence
+  [05] Route mapping             [12] Wi-Fi analyzer
+  [06] TCP connectivity          [13] Report center
+  [07] WHOIS lookup              [14] Settings
 ```
 
-## 03 // MODULES
+## 02 // OPERATIONS DECK
 
-| Module | Capability |
-|:--|:--|
-| **System intelligence** | Android model, manufacturer, OS, API, architecture and kernel |
-| **Network telemetry** | Public IP and local network interfaces |
-| **DNS resolution** | Resolve a hostname to DNS records |
-| **ICMP connectivity** | Ping a host with a bounded packet count |
-| **Route mapping** | Trace the network route to a host |
-| **WHOIS lookup** | Retrieve public domain/IP registration data |
-| **HTTP inspector** | View HTTP response headers |
-| **TLS inspector** | Display certificate subject, issuer and validity dates |
-| **TCP connectivity** | Check whether a selected TCP port accepts a connection |
+| Module | Real functionality |
+|---|---|
+| **Live dashboard** | Device identity, Android version, uptime, memory, storage and battery snapshot |
+| **Network intelligence** | Public IP, local interfaces, default routes and neighbor cache |
+| **DNS intelligence** | A, AAAA, MX, NS, TXT, CNAME, SOA and CAA lookups |
+| **Latency / ping** | Bounded ICMP reachability and latency check |
+| **Route mapping** | Traceroute / tracepath |
+| **TCP connectivity** | Check one user-selected TCP port on a host |
+| **WHOIS lookup** | Public registration data |
+| **Web inspector** | HTTP response headers and basic server hints |
+| **HTTP security headers** | Presence review of common browser security headers |
+| **TLS analysis** | Certificate subject, issuer, serial, dates and SHA-256 fingerprint |
+| **Device intelligence** | Android build properties, storage and process snapshot |
+| **Wi-Fi analyzer** | Current connection and nearby scan through optional Termux:API |
+| **Report center** | Generate and list local system snapshot reports |
+| **Settings** | Toggle startup animation and open report directory |
 
-## 04 // QUICK INSTALL
+## 03 // QUICK DEPLOY
 
-Run these commands in **Termux**:
+Run in Termux:
 
 ```bash
 pkg update -y && pkg install -y git
@@ -76,32 +83,60 @@ chmod +x install.sh overt.sh
 ./overt.sh
 ```
 
-### Animation control
+Update an existing installation:
 
-Disable the animated startup sequence for a faster launch:
+```bash
+cd OverTool
+git pull
+chmod +x install.sh overt.sh
+./install.sh
+./overt.sh
+```
+
+Disable the animated startup:
 
 ```bash
 OVERTOOL_NO_ANIM=1 ./overt.sh
 ```
 
-## 05 // REQUIREMENTS
+## 04 // OPTIONAL WI-FI INTEGRATION
 
-- Android device with Termux
-- Internet connection for online lookups
-- Bash and the dependencies installed by `install.sh`
+Wi-Fi details and scan features use Termux:API.
 
-## 06 // PROJECT STRUCTURE
+1. Install the **Termux:API Android app** from the same trusted source used for Termux.
+2. In Termux, run:
+
+```bash
+pkg install termux-api
+```
+
+3. Grant the required Android permissions (including location / nearby Wi-Fi permissions where requested).
+4. Reopen OverTool and choose **Wi-Fi analyzer**.
+
+Availability depends on Android version, device vendor restrictions and permissions. OverTool shows a fallback if the API is unavailable.
+
+## 05 // PROJECT MAP
 
 ```text
 OverTool/
-├── overt.sh          # Main animated terminal interface
-├── install.sh        # Termux dependency installer
+├── overt.sh
+├── install.sh
 ├── lib/
-│   └── common.sh     # Shared helpers
-├── DISCLAIMER.md     # Use-at-your-own-risk notice
-├── LICENSE           # MIT license
-└── README.md
+│   ├── common.sh
+│   ├── system.sh
+│   ├── network.sh
+│   └── web.sh
+├── reports/             # Generated locally; ignored by Git
+├── README.md
+├── DISCLAIMER.md
+└── LICENSE
 ```
+
+## 06 // SAFETY & SCOPE
+
+OverTool performs diagnostics such as DNS queries, connectivity checks, certificate inspection and HTTP header review. Only test systems and networks you own or have explicit permission to assess. Port checks and route diagnostics can generate network traffic and may be logged by the destination.
+
+No credential theft, exploitation, persistence, stealth, destructive actions or unauthorized access functionality is included.
 
 ## 07 // DISCLAIMER
 
@@ -111,16 +146,14 @@ The developer and contributors are not responsible or liable for misuse, damage,
 
 **Use OverTool at your own risk. By using this software, you accept full responsibility for your actions.**
 
-This project provides diagnostic functionality. It is not an exploitation framework and does not include credential theft, stealth, or destructive features.
-
-Full notice: [DISCLAIMER.md](DISCLAIMER.md).
+See [DISCLAIMER.md](DISCLAIMER.md).
 
 ---
 
 <div align="center">
 
-### END OF TRANSMISSION // OVERTOOL
+### END OF TRANSMISSION // OVERTOOL 3.0
 
-Made for Termux · Built with Bash · Use responsibly
+BUILT FOR TERMUX · POWERED BY BASH · USE RESPONSIBLY
 
 </div>
