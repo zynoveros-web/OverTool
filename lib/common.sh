@@ -34,7 +34,7 @@ ot_save_text(){
 ot_header(){
   clear 2>/dev/null || true
   printf '%b\n' "${OT_BRIGHT_RED}╔══════════════════════════════════════════════════════════════════╗"
-  printf '%b\n' "${OT_WHITE}║  OVERTOOL 4.0  ${OT_BRIGHT_RED}// RED TEAM FIELD CONSOLE                  ║"
+  printf '%b\n' "${OT_WHITE}║  OVERTOOL 4.0  ${OT_BRIGHT_RED}// REDLINE FIELD CONSOLE                  ║"
   printf '%b\n' "${OT_BRIGHT_RED}║  ● SYSTEM READY  |  AUTHORIZED DIAGNOSTICS ONLY                  ║"
   printf '%b\n' "╚══════════════════════════════════════════════════════════════════╝${OT_RESET}"
   printf '%b\n' "${OT_DIM}  DEVICE: $(getprop ro.product.model 2>/dev/null || echo Android)  |  ARCH: $(uname -m)  |  $(date '+%H:%M:%S')${OT_RESET}"
