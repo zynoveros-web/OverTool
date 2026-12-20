@@ -2,7 +2,7 @@
 set -u
 OVERTOOL_VERSION="4.0.0"
 case "${1:-}" in
-  --version|-v) printf 'OverTool %s — Redline Edition\\n' "$OVERTOOL_VERSION"; exit 0 ;;
+  --version|-v) printf 'OverTool %s — Redline Edition\n' "$OVERTOOL_VERSION"; exit 0 ;;
   --help|-h)
     cat <<'HELP'
 OverTool 4.0.0 — Redline Edition
@@ -21,7 +21,7 @@ HELP
     exit 0 ;;
   --no-anim) export OVERTOOL_NO_ANIM=1 ;;
   "") ;;
-  *) printf 'Unknown option: %s\\nUse ./overt.sh --help for usage.\\n' "$1" >&2; exit 2 ;;
+  *) printf 'Unknown option: %s\nUse ./overt.sh --help for usage.\n' "$1" >&2; exit 2 ;;
 esac
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$ROOT_DIR/lib/common.sh"
