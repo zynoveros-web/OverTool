@@ -22,7 +22,7 @@ git fetch --prune origin || fail "GitHub fetch failed. Check your connection."
 git rev-parse --verify "$UPSTREAM" >/dev/null 2>&1 || fail "Remote branch $UPSTREAM was not found."
 LOCAL="$(git rev-parse HEAD)"
 REMOTE="$(git rev-parse "$UPSTREAM")"
-if [[ "$LOCAL" == "$REMOTE" ]]; then
+if [[ "$LOCAL" == "$REMOTE" && "$MODE" != "--replace" ]]; then
   say "OverTool is already up to date."
   exit 0
 fi
