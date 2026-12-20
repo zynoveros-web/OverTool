@@ -1,7 +1,15 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -e
-echo "Installing OverTool dependencies..."
+cd "$(dirname "$0")"
+echo "[OverTool 3.0] Updating Termux packages..."
 pkg update -y
-pkg install -y bash coreutils curl dnsutils iproute2 net-tools traceroute whois openssl netcat-openbsd
-chmod +x overt.sh
-echo "Done. Start OverTool with: ./overt.sh"
+pkg install -y bash coreutils curl dnsutils iproute2 net-tools traceroute whois openssl netcat-openbsd procps
+echo
+echo "Optional Wi-Fi integration:"
+echo "  Install the Termux:API Android app from the same trusted source as Termux."
+echo "  Then run: pkg install termux-api"
+chmod +x overt.sh install.sh
+mkdir -p reports
+echo
+echo "[+] OverTool 3.0 installed."
+echo "Run: ./overt.sh"
