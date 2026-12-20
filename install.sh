@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -e
 cd "$(dirname "$0")"
-echo "[OverTool 3.0] Updating Termux packages..."
+echo "[OverTool 4.0] Updating Termux packages..."
 pkg update -y
 pkg install -y bash coreutils curl dnsutils iproute2 net-tools traceroute whois openssl netcat-openbsd procps
 echo
@@ -11,5 +11,5 @@ echo "  Then run: pkg install termux-api"
 chmod +x overt.sh install.sh
 mkdir -p reports
 echo
-echo "[+] OverTool 3.0 installed."
+echo "[+] OverTool 4.0 installed."
 echo "Run: ./overt.sh"
