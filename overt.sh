@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -Eeuo pipefail
-OVERTOOL_VERSION="5.1.0"
+OVERTOOL_VERSION="6.0.0"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export OVERTOOL_ROOT="$ROOT_DIR"
 case "${1:-}" in
@@ -10,14 +10,14 @@ case "${1:-}" in
  "") ;;
  *) echo "Unknown option: $1" >&2; exit 2;;
 esac
-for f in common.sh system.sh network.sh web.sh; do
+for f in common.sh system.sh network.sh web.sh malware.sh; do
  [[ -s "$ROOT_DIR/lib/$f" ]] || { echo "[!] Missing lib/$f. Run ./install.sh"; exit 1; }
  . "$ROOT_DIR/lib/$f"
 done
 ot_phone_intel(){ ot_header; ot_title "PHONE INTELLIGENCE"; python "$ROOT_DIR/phone_intel.py"; ot_pause; }
 ot_network_menu(){ while true; do ot_header; ot_title "NETWORK INTELLIGENCE"; echo "1) Network overview"; echo "2) DNS lookup"; echo "3) Ping / latency"; echo "4) Route mapping"; echo "5) TCP connectivity"; echo "6) WHOIS lookup"; echo "0) Back"; printf 'network » '; IFS= read -r c || return; case "$c" in 1) ot_network_intel;; 2) ot_dns;; 3) ot_ping;; 4) ot_trace;; 5) ot_tcp;; 6) ot_whois;; 0) return;; *) echo "Invalid option"; sleep 1;; esac; done; }
 ot_web_menu(){ while true; do ot_header; ot_title "WEB INTELLIGENCE"; echo "1) Website inspector"; echo "2) HTTP security headers"; echo "3) TLS certificate"; echo "0) Back"; printf 'web » '; IFS= read -r c || return; case "$c" in 1) ot_web_inspector;; 2) ot_security_headers;; 3) ot_tls;; 0) return;; *) echo "Invalid option"; sleep 1;; esac; done; }
-ot_security_menu(){ while true; do ot_header; ot_title "SECURITY DIAGNOSTICS"; echo "1) Authorized TCP port check"; echo "2) WHOIS lookup"; echo "3) Route trace"; echo "4) HTTP header review"; echo "5) TLS certificate review"; echo "6) JSON system report"; echo "0) Back"; printf 'security » '; IFS= read -r c || return; case "$c" in 1) ot_tcp;; 2) ot_whois;; 3) ot_trace;; 4) ot_security_headers;; 5) ot_tls;; 6) ot_json_report;; 0) return;; *) echo "Invalid option"; sleep 1;; esac; done; }
+ot_security_menu(){ while true; do ot_header; ot_title "SECURITY DIAGNOSTICS"; echo "1) Authorized TCP port check"; echo "2) WHOIS lookup"; echo "3) Route trace"; echo "4) HTTP header review"; echo "5) TLS certificate review"; echo "6) JSON system report"; echo "7) Malware scan (ClamAV)"; echo "0) Back"; printf 'security » '; IFS= read -r c || return; case "$c" in 1) ot_tcp;; 2) ot_whois;; 3) ot_trace;; 4) ot_security_headers;; 5) ot_tls;; 6) ot_json_report;; 7) ot_malware_scan;; 0) return;; *) echo "Invalid option"; sleep 1;; esac; done; }
 ot_update_check(){
  command -v git >/dev/null 2>&1 || return 0
  git -C "$ROOT_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 0
