@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.1.0] — Bluetooth Discovery
+- Added nearby Bluetooth discovery under Device Intelligence using Termux:API.
+- Added Termux:API command package to the fresh-install dependency list.
+- Documented Android companion-app and permission requirements.
+- Explicitly excluded Bluetooth pairing attacks and password guessing.
+
+
 ## [5.0.0] — Redline Control
 - Reorganized the main console into exactly five core tools.
 - Added Phone Intelligence using the Python phonenumbers metadata library.
