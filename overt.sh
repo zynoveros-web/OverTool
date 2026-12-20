@@ -88,7 +88,7 @@ while true; do
   ot_menu_item 09 "HTTP security headers"; ot_menu_item 10 "TLS certificate analysis"; printf '\n'
   ot_menu_item 11 "Device intelligence"; ot_menu_item 12 "Wi-Fi analyzer"; printf '\n'
   ot_menu_item 13 "Report center"; ot_menu_item 14 "Settings"; printf '\n'
-  ot_menu_item 15 "JSON report export"; printf '\\n'
+  ot_menu_item 15 "JSON report export"; printf '\n'
   ot_line
   printf '\n  %b\n\n' "${OT_DIM}[00] Exit OverTool${OT_RESET}"
   printf '%b' "${OT_BRIGHT_RED}overt@termux${OT_RESET}:${OT_WHITE}~${OT_RESET}\$ "
