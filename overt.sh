@@ -94,18 +94,22 @@ boot
 ot_check_updates
 while true; do
   ot_header
-  printf '%b\n' "${OT_WHITE}  ULTIMATE OPERATIONS MENU${OT_RESET} ${OT_DIM}// select a module${OT_RESET}"
-  printf '\n'
-  ot_menu_item 01 "Live system dashboard"; ot_menu_item 02 "Network intelligence"; printf '\n'
-  ot_menu_item 03 "DNS intelligence"; ot_menu_item 04 "Latency / ping"; printf '\n'
-  ot_menu_item 05 "Route mapping"; ot_menu_item 06 "TCP connectivity"; printf '\n'
-  ot_menu_item 07 "WHOIS lookup"; ot_menu_item 08 "Web inspector"; printf '\n'
-  ot_menu_item 09 "HTTP security headers"; ot_menu_item 10 "TLS certificate analysis"; printf '\n'
-  ot_menu_item 11 "Device intelligence"; ot_menu_item 12 "Wi-Fi analyzer"; printf '\n'
-  ot_menu_item 13 "Report center"; ot_menu_item 14 "Settings"; printf '\n'
-  ot_menu_item 15 "JSON report export"; printf '\n'
+  printf '%b\\n' "${OT_WHITE}  OPERATIONS DECK${OT_RESET}  ${OT_DIM}// choose a diagnostic${OT_RESET}"
+  printf '\\n%b  DEVICE & SYSTEM%b\\n' "$OT_BRIGHT_RED" "$OT_RESET"
+  printf '  %b 01 %b System dashboard       %b 11 %b Device intelligence\\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
+  printf '  %b 12 %b Wi-Fi analyzer\\n' "$OT_BRIGHT_RED" "$OT_RESET"
+  printf '\\n%b  NETWORK & RECON%b\\n' "$OT_BRIGHT_RED" "$OT_RESET"
+  printf '  %b 02 %b Network intelligence   %b 03 %b DNS intelligence\\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
+  printf '  %b 04 %b Latency / ping         %b 05 %b Route mapping\\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
+  printf '  %b 06 %b TCP connectivity       %b 07 %b WHOIS lookup\\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
+  printf '\\n%b  WEB & TLS%b\\n' "$OT_BRIGHT_RED" "$OT_RESET"
+  printf '  %b 08 %b Web inspector          %b 09 %b HTTP security headers\\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
+  printf '  %b 10 %b TLS certificate analysis\\n' "$OT_BRIGHT_RED" "$OT_RESET"
+  printf '\\n%b  REPORTS & CONTROL%b\\n' "$OT_BRIGHT_RED" "$OT_RESET"
+  printf '  %b 13 %b Report center          %b 15 %b JSON report export\\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_BRIGHT_RED" "$OT_RESET"
+  printf '  %b 14 %b Settings\\n' "$OT_BRIGHT_RED" "$OT_RESET"
   ot_line
-  printf '\n  %b\n\n' "${OT_DIM}[00] Exit OverTool${OT_RESET}"
+  printf '  %b00%b Exit     %bOverTool 4.2.0%b\\n\\n' "$OT_BRIGHT_RED" "$OT_RESET" "$OT_DIM" "$OT_RESET"
   printf '%b' "${OT_BRIGHT_RED}overt@termux${OT_RESET}:${OT_WHITE}~${OT_RESET}\$ "
   IFS= read -r choice || exit 0
   case "$choice" in
