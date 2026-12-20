@@ -23,10 +23,10 @@ ot_report_path(){ local stamp safe; stamp="$(date '+%Y%m%d_%H%M%S')"; safe="$(ot
 ot_save_text(){ local label="$1" body="$2" path; path="$(ot_report_path "$label")"; { printf 'OVERTOOL 5.0 REPORT\nModule: %s\nGenerated: %s\nDevice: %s\n\n' "$label" "$(date)" "$(getprop ro.product.model 2>/dev/null || echo Android)"; printf '%s\n' "$body"; } > "$path"; printf '\n%bSaved report: %s%b\n' "$OT_BRIGHT_RED" "$path" "$OT_RESET"; }
 ot_header(){
  clear 2>/dev/null || true
- printf '%b\\n' "${OT_DIM_RED}╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮"
- printf '%b\\n' "${OT_WHITE}┃  ◈ OVERTOOL  ${OT_BRIGHT_RED}// REDLINE CONTROL${OT_WHITE}  ${OT_MUTED}v${OT_VERSION}${OT_WHITE}              ┃"
- printf '%b\\n' "${OT_DIM_RED}╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯${OT_RESET}"
- printf '%b\\n' "${OT_MUTED}  ◉ ONLINE  ${OT_RESET}${OT_WHITE}$(getprop ro.product.model 2>/dev/null || echo Android)${OT_RESET}  ${OT_DIM_RED}•${OT_RESET} ${OT_MUTED}$(uname -m)  •  $(date '+%a %d %b  %H:%M:%S')${OT_RESET}"
+ printf '%b\n' "${OT_DIM_RED}╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮"
+ printf '%b\n' "${OT_WHITE}┃  ◈ OVERTOOL  ${OT_BRIGHT_RED}// REDLINE CONTROL${OT_WHITE}  ${OT_MUTED}v${OT_VERSION}${OT_WHITE}              ┃"
+ printf '%b\n' "${OT_DIM_RED}╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯${OT_RESET}"
+ printf '%b\n' "${OT_MUTED}  ◉ ONLINE  ${OT_RESET}${OT_WHITE}$(getprop ro.product.model 2>/dev/null || echo Android)${OT_RESET}  ${OT_DIM_RED}•${OT_RESET} ${OT_MUTED}$(uname -m)  •  $(date '+%a %d %b  %H:%M:%S')${OT_RESET}"
  ot_line
 }
 
