@@ -1,11 +1,11 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -u
-OVERTOOL_VERSION="4.0.0"
+OVERTOOL_VERSION="4.1.0"
 case "${1:-}" in
   --version|-v) printf 'OverTool %s — Redline Edition\n' "$OVERTOOL_VERSION"; exit 0 ;;
   --help|-h)
     cat <<'HELP'
-OverTool 4.0.0 — Redline Edition
+OverTool 4.1.0 — Redline Edition
 
 Usage:
   ./overt.sh              Launch the interactive console
@@ -88,11 +88,12 @@ while true; do
   ot_menu_item 09 "HTTP security headers"; ot_menu_item 10 "TLS certificate analysis"; printf '\n'
   ot_menu_item 11 "Device intelligence"; ot_menu_item 12 "Wi-Fi analyzer"; printf '\n'
   ot_menu_item 13 "Report center"; ot_menu_item 14 "Settings"; printf '\n'
+  ot_menu_item 15 "JSON report export"; printf '\\n'
   ot_line
   printf '\n  %b\n\n' "${OT_DIM}[00] Exit OverTool${OT_RESET}"
   printf '%b' "${OT_BRIGHT_RED}overt@termux${OT_RESET}:${OT_WHITE}~${OT_RESET}\$ "
   IFS= read -r choice || exit 0
   case "$choice" in
-    1|01) ot_dashboard;; 2|02) ot_network_intel;; 3|03) ot_dns;; 4|04) ot_ping;; 5|05) ot_trace;; 6|06) ot_tcp;; 7|07) ot_whois;; 8|08) ot_web_inspector;; 9|09) ot_security_headers;; 10) ot_tls;; 11) ot_device_intel;; 12) ot_wifi;; 13) ot_reports;; 14) ot_settings;; 0|00) printf '%b\n' "${OT_BRIGHT_RED}Session terminated. Use responsibly.${OT_RESET}"; exit 0;; *) printf '%b\n' "${OT_BRIGHT_RED}[!] Unknown module.${OT_RESET}"; sleep 1;;
+    1|01) ot_dashboard;; 2|02) ot_network_intel;; 3|03) ot_dns;; 4|04) ot_ping;; 5|05) ot_trace;; 6|06) ot_tcp;; 7|07) ot_whois;; 8|08) ot_web_inspector;; 9|09) ot_security_headers;; 10) ot_tls;; 11) ot_device_intel;; 12) ot_wifi;; 13) ot_reports;; 14) ot_settings;; 15) ot_json_report;; 0|00) printf '%b\n' "${OT_BRIGHT_RED}Session terminated. Use responsibly.${OT_RESET}"; exit 0;; *) printf '%b\n' "${OT_BRIGHT_RED}[!] Unknown module.${OT_RESET}"; sleep 1;;
   esac
 done
