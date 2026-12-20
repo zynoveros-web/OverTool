@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible OverTool issue
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: OverTool version
+      placeholder: "4.0 Redline"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Termux / Android environment
+      description: Include Android version, Termux source and relevant device details. Do not include private information.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open ... 2. Select ..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant error output
+      description: Remove tokens, private IPs and other sensitive information before posting.
