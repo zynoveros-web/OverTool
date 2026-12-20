@@ -20,7 +20,7 @@ OverTool is a black-and-red Termux diagnostics console. Version 5.1 is organized
 
 - Bash-first terminal interface with a Python helper for phone-number metadata.
 - Animated installer with dependency and syntax checks.
-- Startup GitHub update notice for Git checkouts.
+- Startup GitHub update notice with a dedicated full-replacement updater.
 - Local reports; no plugin manager or module marketplace.
 - No silent background scans or automatic updates.
 
